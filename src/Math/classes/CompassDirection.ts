@@ -1,5 +1,5 @@
 import Vector from './Vector';
-import {VectorData} from "../data/VectorData";
+import {VectorData} from '../data/VectorData';
 
 export default class CompassDirection {
     private constructor(
