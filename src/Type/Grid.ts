@@ -1,5 +1,6 @@
-import Area from '../Math/Area';
-import Vector from '../Math/Vector';
+import {bottom, left, right, top} from '../Math/functions/area';
+import {AreaData} from '../Math/data/AreaData';
+import Vector from '../Math/classes/Vector';
 
 export default class Grid<T> {
     private grid: Map<number, Map<number, T|null>> = new Map();
@@ -43,10 +44,10 @@ export default class Grid<T> {
         }
     }
 
-    indexOfMin(area: Area): Vector|null {
+    indexOfMin(area: AreaData): Vector|null {
         let minIndex: Vector|null = null;
-        for (let x = area.left; x < area.right; x++) {
-            for (let y = area.top; y < area.bottom; y++) {
+        for (let x = left(area); x < right(area); x++) {
+            for (let y = top(area); y < bottom(area); y++) {
                 if (minIndex === null) {
                     minIndex = new Vector(x, y);
                 } else {

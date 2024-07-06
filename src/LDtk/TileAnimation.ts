@@ -1,15 +1,17 @@
-import Vector from '../Math/Vector';
+import Vector from '../Math/classes/Vector';
+import {VectorData} from '../Math/data/VectorData';
+import {multiply} from '../Math/functions/vector';
 
 export default class TileAnimation {
     constructor(
         private readonly frames: number,
         private readonly frameDuration: number,
-        private readonly offset: Vector,
+        private readonly offset: VectorData,
     ) {
     }
 
     getOffsetAt(animationTimer: number): Vector {
-        return this.offset.multiply(this.getAnimationIndexAt(animationTimer));
+        return Vector.fromData(multiply(this.offset, this.getAnimationIndexAt(animationTimer)));
     }
 
     getAnimationIndexAt(animationTimer: number): number {

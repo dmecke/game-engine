@@ -1,23 +1,27 @@
-import Area from '../Math/Area';
-import Circle from '../Math/Circle';
-import Vector from '../Math/Vector';
+import {center, contains, left, overlaps, rect, top} from '../Math/functions/area';
+import {divide, equals, subtract, vec} from '../Math/functions/vector';
+import {AreaData} from '../Math/data/AreaData';
+import {CircleData} from '../Math/data/CircleData';
+import Vector from '../Math/classes/Vector';
+import {VectorData} from '../Math/data/VectorData';
+import {diameter} from '../Math/functions/circle';
 
 export default class QuadTree<T> {
-    private elements: ({ position: Vector, data: T })[] = [];
+    private elements: ({ position: VectorData, data: T })[] = [];
     private northWest: QuadTree<T>|null = null;
     private northEast: QuadTree<T>|null = null;
     private southEast: QuadTree<T>|null = null;
     private southWest: QuadTree<T>|null = null;
 
     constructor(
-        private readonly area: Area,
+        private readonly area: AreaData,
         private readonly maxElements: number,
         private readonly depth = 1,
     ) {
     }
 
-    insert(element: { position: Vector, data: T }): void {
-        if (!this.area.contains(element.position)) {
+    insert(element: { position: VectorData, data: T }): void {
+        if (!contains(this.area, element.position)) {
             return;
         }
 
@@ -38,15 +42,15 @@ export default class QuadTree<T> {
         }
     }
 
-    queryPosition(position: Vector): ({ position: Vector, data: T })[] {
-        if (!this.area.contains(position)) {
+    queryPosition(position: VectorData): ({ position: Vector, data: T })[] {
+        if (!contains(this.area, position)) {
             return [];
         }
 
-        let elements: ({ position: Vector, data: T })[] = [];
+        let elements: ({ position: VectorData, data: T })[] = [];
         this
             .elements
-            .filter(element => position.equals(element.position))
+            .filter(element => equals(position, element.position))
             .forEach(element => elements.push(element))
         ;
         if (this.divided) {
@@ -56,18 +60,18 @@ export default class QuadTree<T> {
             elements = elements.concat(this.southWest?.queryPosition(position) ?? []);
         }
 
-        return elements;
+        return elements.map(element => ({ position: Vector.fromData(element.position), data: element.data }));
     }
 
-    queryArea(area: Area): ({ position: Vector, data: T })[] {
-        if (!this.area.overlaps(area)) {
+    queryArea(area: AreaData): ({ position: Vector, data: T })[] {
+        if (!overlaps(this.area, area)) {
             return [];
         }
 
-        let elements: ({ position: Vector, data: T })[] = [];
+        let elements: ({ position: VectorData, data: T })[] = [];
         this
             .elements
-            .filter(element => area.contains(element.position))
+            .filter(element => contains(area, element.position))
             .forEach(element => elements.push(element))
         ;
         if (this.divided) {
@@ -77,11 +81,16 @@ export default class QuadTree<T> {
             elements = elements.concat(this.southWest?.queryArea(area) ?? []);
         }
 
-        return elements;
+        return elements.map(element => ({ position: Vector.fromData(element.position), data: element.data }));
     }
 
-    queryCircle(circle: Circle): ({ position: Vector, data: T })[] {
-        return this.queryArea(new Area(circle.position.subtract(new Vector(circle.radius, circle.radius)), new Vector(circle.diameter, circle.diameter)));
+    queryCircle(circle: CircleData): ({ position: Vector, data: T })[] {
+        return this.queryArea(
+            {
+                position: subtract(circle.position, vec(circle.radius, circle.radius)),
+                size: vec(diameter(circle), diameter(circle)),
+            },
+        );
     }
 
     clear(): void {
@@ -112,10 +121,26 @@ export default class QuadTree<T> {
     }
 
     private subdivide(): void {
-        this.northWest = new QuadTree(new Area(new Vector(this.area.left, this.area.top), this.area.size.divide(2)), this.maxElements, this.depth + 1);
-        this.northEast = new QuadTree(new Area(new Vector(this.area.center.x, this.area.top), this.area.size.divide(2)), this.maxElements, this.depth + 1);
-        this.southEast = new QuadTree(new Area(this.area.center, this.area.size.divide(2)), this.maxElements, this.depth + 1);
-        this.southWest = new QuadTree(new Area(new Vector(this.area.left, this.area.center.y), this.area.size.divide(2)), this.maxElements, this.depth + 1);
+        this.northWest = new QuadTree(
+            rect(vec(left(this.area), top(this.area)), divide(this.area.size, 2)),
+            this.maxElements,
+            this.depth + 1,
+        );
+        this.northEast = new QuadTree(
+            rect(vec(center(this.area).x, top(this.area)), divide(this.area.size, 2)),
+            this.maxElements,
+            this.depth + 1,
+        );
+        this.southEast = new QuadTree(
+            rect(center(this.area), divide(this.area.size, 2)),
+            this.maxElements,
+            this.depth + 1,
+        );
+        this.southWest = new QuadTree(
+            rect(vec(left(this.area), center(this.area).y), divide(this.area.size, 2)),
+            this.maxElements,
+            this.depth + 1,
+        );
         this.elements.forEach(element => {
             this.northWest?.insert(element);
             this.northEast?.insert(element);

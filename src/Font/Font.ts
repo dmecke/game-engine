@@ -1,12 +1,14 @@
+import {addX, subtractX, vec} from '../Math/functions/vector';
 import FontFace from './FontFace';
 import Glyph from './Glyph';
 import ImageLoader from '../AssetLoader/ImageLoader';
 import TextAlign from './TextAlign';
 import Typist from './Typist';
-import Vector from '../Math/Vector';
+import Vector from '../Math/classes/Vector';
+import {VectorData} from '../Math/data/VectorData';
 
 export default class Font {
-    private position = Vector.null();
+    private position = vec();
     private _style: string;
     private _align = TextAlign.left;
     private _width = new Map<string, number>();
@@ -24,7 +26,7 @@ export default class Font {
         this._style = defaultStyle;
     }
 
-    at(position: Vector): this {
+    at(position: VectorData): this {
         this.position = position;
 
         return this;
@@ -77,7 +79,7 @@ export default class Font {
     }
 
     draw(ctx: CanvasRenderingContext2D): void {
-        let position = new Vector(this.xStart, this.position.y);
+        let position = vec(this.xStart, this.position.y);
 
         let lineWidth = 0;
         for (let i = 0; i < (this._typist ? this._typist.position : this._text.length); i++) {
@@ -90,17 +92,17 @@ export default class Font {
             }
             if (this._wrap !== null && isNewWordStart && lineWidth + upcomingWordWidth > this._wrap) {
                 lineWidth = 0;
-                position = new Vector(this.xStart, position.y + this.fontFace.height);
+                position = vec(this.xStart, position.y + this.fontFace.height);
             } else {
                 lineWidth += glyph.width + 1;
             }
             ImageLoader.instance.fromName(
                 `fonts/${this.fontFace.name}/${this._style}.png`,
                 this.getGlyphPosition(glyph),
-                new Vector(glyph.width, this.fontFace.height),
+                vec(glyph.width, this.fontFace.height),
                 position,
             ).draw(ctx);
-            position = position.addX(glyph.width + 1);
+            position = addX(position, glyph.width + 1);
         }
     }
 
@@ -111,16 +113,16 @@ export default class Font {
 
             case TextAlign.right:
                 if (this._wrap === null) {
-                    return this.position.subtractX(this.width).x;
+                    return subtractX(this.position, this.width).x;
                 } else {
-                    return Math.min(this.position.subtractX(this.width).x, this._wrap);
+                    return Math.min(subtractX(this.position, this.width).x, this._wrap);
                 }
 
             case TextAlign.center:
                 if (this._wrap === null) {
-                    return this.position.subtractX(Math.floor(this.width / 2)).x;
+                    return subtractX(this.position, Math.floor(this.width / 2)).x;
                 } else {
-                    return Math.min(this.position.subtractX(Math.floor(this.width / 2)).x, this._wrap);
+                    return Math.min(subtractX(this.position, Math.floor(this.width / 2)).x, this._wrap);
                 }
         }
 

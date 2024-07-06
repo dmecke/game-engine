@@ -1,8 +1,9 @@
 import {Convert, LDtk} from './quicktype';
-import Area from '../Math/Area';
 import Level from './Level';
 import Tileset from './Tileset';
-import Vector from '../Math/Vector';
+import {VectorData} from '../Math/data/VectorData';
+import {contains} from '../Math/functions/area';
+import {vec} from '../Math/functions/vector';
 
 export default class World {
     private readonly world: LDtk;
@@ -19,8 +20,16 @@ export default class World {
         return this.world.levels.filter(level => level.identifier === name).length > 0;
     }
 
-    getLevelAt(worldPosition: Vector): Level {
-        return new Level(this.world.levels.filter(level => new Area(new Vector(level.worldX, level.worldY), new Vector(level.pxWid, level.pxHei)).contains(worldPosition))[0], this.tilesets);
+    getLevelAt(worldPosition: VectorData): Level {
+        return new Level(
+            this.world.levels.filter(level => {
+                return contains({
+                    position: vec(level.worldX, level.worldY),
+                    size: vec(level.pxWid, level.pxHei),
+                }, worldPosition);
+            })[0],
+            this.tilesets,
+        );
     }
 
     getLevelsWithEntity(name: string): Level[] {

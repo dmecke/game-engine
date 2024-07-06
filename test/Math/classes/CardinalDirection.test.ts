@@ -1,5 +1,5 @@
-import CardinalDirection from '../../src/Math/CardinalDirection';
-import Vector from '../../src/Math/Vector';
+import CardinalDirection from '../../../src/Math/classes/CardinalDirection';
+import Vector from '../../../src/Math/classes/Vector';
 
 describe('CardinalDirection', () => {
     it('should return a none direction', () => {

@@ -1,6 +1,6 @@
-import Area from '../../src/Math/Area';
-import Line from '../../src/Math/Line';
-import Vector from '../../src/Math/Vector';
+import Area from '../../../src/Math/classes/Area';
+import Line from '../../../src/Math/classes/Line';
+import Vector from '../../../src/Math/classes/Vector';
 
 describe('Area', () => {
     it('should create an Area object with the given position and size', () => {

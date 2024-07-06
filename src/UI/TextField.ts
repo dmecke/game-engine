@@ -1,9 +1,11 @@
-import Area from '../Math/Area';
+import {add, vec} from '../Math/functions/vector';
+import {contains, rect} from '../Math/functions/area';
 import CanvasSprite from '../Canvas/CanvasSprite';
 import Font from '../Font/Font';
 import Mouse from '../Input/Mouse';
 import PressedState from '../Input/PressedState';
-import Vector from '../Math/Vector';
+import Vector from '../Math/classes/Vector';
+import {VectorData} from '../Math/data/VectorData';
 
 export default class TextField {
     private _selected = false;
@@ -14,7 +16,7 @@ export default class TextField {
     constructor(
         private readonly font: Font,
         private readonly image: HTMLImageElement,
-        private readonly position: Vector,
+        private readonly position: VectorData,
         private _value: string,
         private readonly mouse: Mouse,
         private readonly mouseState: PressedState,
@@ -54,7 +56,7 @@ export default class TextField {
             this.position,
         ).draw(ctx);
 
-        this.font.at(this.position.addX(4).addY(2)).alignLeft().text(this._value).draw(ctx);
+        this.font.at(add(this.position, vec(4, 2))).alignLeft().text(this._value).draw(ctx);
     }
 
     trigger(): void {
@@ -105,6 +107,6 @@ export default class TextField {
     }
 
     private get isHovered(): boolean {
-        return new Area(this.position, this.size).contains(this.mouse.position);
+        return contains(rect(this.position, this.size), this.mouse.position);
     }
 }

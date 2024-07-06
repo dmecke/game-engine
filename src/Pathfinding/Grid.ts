@@ -1,12 +1,13 @@
 import GridType from '../Type/Grid';
 import PF from 'pathfinding';
-import Vector from '../Math/Vector';
+import Vector from '../Math/classes/Vector';
+import {VectorData} from '../Math/data/VectorData';
 
 export default class Grid {
     private readonly grid: PF.Grid;
 
     constructor(
-        size: Vector,
+        size: VectorData,
         walkableGrid: GridType<boolean>,
     ) {
         this.grid = new PF.Grid(size.x, size.y);
@@ -17,11 +18,11 @@ export default class Grid {
         }
     }
 
-    isWalkable(position: Vector): boolean {
+    isWalkable(position: VectorData): boolean {
         return this.grid.isWalkableAt(position.x, position.y);
     }
 
-    getPath(origin: Vector, destination: Vector, allowDiagonal = true): Vector[] {
+    getPath(origin: VectorData, destination: VectorData, allowDiagonal = true): Vector[] {
         return new PF
             // eslint-disable-next-line @typescript-eslint/ban-ts-comment
             // @ts-ignore

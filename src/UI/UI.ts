@@ -1,4 +1,4 @@
-import Area from '../Math/Area';
+import {AreaData} from '../Math/data/AreaData';
 import Font from '../Font/Font';
 import IconButton from './IconButton';
 import Label from './Label';
@@ -6,13 +6,13 @@ import Mouse from '../Input/Mouse';
 import NineSlice from './NineSlice';
 import NineSliceMargin from './NineSliceMargin';
 import PressedState from '../Input/PressedState';
-import Range from '../Math/Range';
+import {RangeData} from '../Math/data/RangeData';
 import Slider from './Slider';
 import TextAlign from '../Font/TextAlign';
 import TextButton from './TextButton';
 import TextField from './TextField';
 import Toggle from './Toggle';
-import Vector from '../Math/Vector';
+import {VectorData} from '../Math/data/VectorData';
 
 export default class UI {
     private _font: Font|null = null;
@@ -133,31 +133,31 @@ export default class UI {
         return this._panelMargin;
     }
 
-    createPanel(area: Area): NineSlice {
+    createPanel(area: AreaData): NineSlice {
         return new NineSlice(this.panelImage, this.panelMargin, area);
     }
 
-    createLabel(text: string, position: Vector, align: TextAlign = TextAlign.left, style?: string): Label {
+    createLabel(text: string, position: VectorData, align: TextAlign = TextAlign.left, style?: string): Label {
         return new Label(this.font, text, position, align, style ?? this.font.getStyle());
     }
 
-    createTextButton(label: string, position: Vector, callback: () => void): TextButton {
+    createTextButton(label: string, position: VectorData, callback: () => void): TextButton {
         return new TextButton(this.font, this.buttonImage, this.mouse, this.mouseState, label, position, callback);
     }
 
-    createIconButton(image: HTMLImageElement, position: Vector, callback: () => void): IconButton {
+    createIconButton(image: HTMLImageElement, position: VectorData, callback: () => void): IconButton {
         return new IconButton(image, this.mouse, this.mouseState, position, callback);
     }
 
-    createTextField(position: Vector, value: string): TextField {
+    createTextField(position: VectorData, value: string): TextField {
         return new TextField(this.font, this.textFieldImage, position, value, this.mouse, this.mouseState);
     }
 
-    createToggle(imageEnabled: HTMLImageElement, imageDisabled: HTMLImageElement, position: Vector, callback: () => void): Toggle {
+    createToggle(imageEnabled: HTMLImageElement, imageDisabled: HTMLImageElement, position: VectorData, callback: () => void): Toggle {
         return new Toggle(imageEnabled, imageDisabled, this.mouse, this.mouseState, position, callback);
     }
 
-    createSlider(position: Vector, range: Range, width: number, value: number): Slider {
+    createSlider(position: VectorData, range: RangeData, width: number, value: number): Slider {
         return new Slider(this.sliderImage, this.sliderHandleImage, this.mouse, this.mouseState, position, range, width, value);
     }
 }

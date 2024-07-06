@@ -1,10 +1,10 @@
-import Vector from '../Math/Vector';
+import {VectorData} from '../Math/data/VectorData';
 
 export default class Tile {
     constructor(
         readonly index: number,
-        readonly position: Vector,
-        readonly offset: Vector,
+        readonly position: VectorData,
+        readonly offset: VectorData,
         readonly tags: string[],
         readonly metadata: Record<string, unknown>,
     ) {

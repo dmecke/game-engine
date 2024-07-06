@@ -1,9 +1,12 @@
-import Area from '../Math/Area';
+import {addX, vec} from '../Math/functions/vector';
+import {contains, rect} from '../Math/functions/area';
 import CanvasSprite from '../Canvas/CanvasSprite';
 import Mouse from '../Input/Mouse';
 import PressedState from '../Input/PressedState';
-import Range from '../Math/Range';
-import Vector from '../Math/Vector';
+import {RangeData} from '../Math/data/RangeData';
+import Vector from '../Math/classes/Vector';
+import {VectorData} from '../Math/data/VectorData';
+import {clamp} from '../Math/functions/range';
 
 export default class Slider {
     private readonly onChangeListeners: (() => void)[] = [];
@@ -19,16 +22,16 @@ export default class Slider {
         private readonly handle: HTMLImageElement,
         private readonly mouse: Mouse,
         private readonly mouseState: PressedState,
-        private readonly position: Vector,
-        private readonly range: Range,
+        private readonly position: VectorData,
+        private readonly range: RangeData,
         private readonly width: number,
         private _value: number,
     ) {
         const backgroundWidth = background.width / 3;
         const size = new Vector(backgroundWidth, background.height);
-        this.backgroundLeft = new CanvasSprite(background, Vector.null(), size, position);
-        this.backgroundCenter = new CanvasSprite(background, new Vector(backgroundWidth, 0), size, position.addX(backgroundWidth));
-        this.backgroundRight = new CanvasSprite(background, new Vector(backgroundWidth * 2, 0), size, position.addX(this.width - backgroundWidth));
+        this.backgroundLeft = new CanvasSprite(background, vec(), size, position);
+        this.backgroundCenter = new CanvasSprite(background, vec(backgroundWidth, 0), size, addX(position, backgroundWidth));
+        this.backgroundRight = new CanvasSprite(background, vec(backgroundWidth * 2, 0), size, addX(position, this.width - backgroundWidth));
     }
 
     get value(): number {
@@ -36,7 +39,7 @@ export default class Slider {
     }
 
     set value(value: number) {
-        this._value = this.range.clamp(value);
+        this._value = clamp(this.range, value);
         this.onChangeListeners.forEach(listener => listener());
     }
 
@@ -56,8 +59,8 @@ export default class Slider {
 
         new CanvasSprite(
             this.handle,
-            this.isHovered || this.selected ? new Vector(this.handle.width / 2, 0) : Vector.null(),
-            new Vector(this.handle.width / 2, this.handle.height),
+            this.isHovered || this.selected ? vec(this.handle.width / 2, 0) : vec(),
+            vec(this.handle.width / 2, this.handle.height),
             this.handlePosition,
         ).draw(ctx);
     }
@@ -71,12 +74,15 @@ export default class Slider {
     }
 
     private get isHovered(): boolean {
-        return new Area(this.handlePosition, new Vector(this.handle.width / 2, this.handle.height)).contains(this.mouse.position);
+        return contains(rect(
+            this.handlePosition,
+            vec(this.handle.width / 2, this.handle.height),
+        ), this.mouse.position);
     }
 
     private get handlePosition(): Vector {
         const normalizedValue = (this.value - this.range.min) / (this.range.max - this.range.min);
 
-        return this.position.addX(normalizedValue * (this.width - this.backgroundEndOffset * 2) + this.backgroundEndOffset - this.handle.width / 2 / 2);
+        return Vector.fromData(addX(this.position, normalizedValue * (this.width - this.backgroundEndOffset * 2) + this.backgroundEndOffset - this.handle.width / 2 / 2));
     }
 }

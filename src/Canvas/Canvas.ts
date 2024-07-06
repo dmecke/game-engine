@@ -1,9 +1,11 @@
-import Vector from '../Math/Vector';
+import {multiply, vec} from '../Math/functions/vector';
+import Vector from '../Math/classes/Vector';
+import {VectorData} from '../Math/data/VectorData';
 import Viewport from './Viewport';
 
 export default class Canvas {
     readonly canvas: HTMLCanvasElement;
-    private readonly nativeResolution: Vector;
+    private readonly nativeResolution: VectorData;
 
     constructor(
         id: string,
@@ -16,7 +18,7 @@ export default class Canvas {
         this.canvas = canvas;
         this.canvas.oncontextmenu = () => false;
 
-        this.nativeResolution = new Vector(
+        this.nativeResolution = vec(
             parseInt(canvas.getAttribute('width')?.replace('px', '') ?? '') ?? 320,
             parseInt(canvas.getAttribute('height')?.replace('px', '') ?? '') ?? 180,
         );
@@ -45,12 +47,12 @@ export default class Canvas {
 
     private get size(): Vector {
         for (let scale = this.maxScale; scale >= 1; scale--) {
-            if (window.innerWidth >= this.nativeResolution.multiply(scale).x && window.innerHeight >= this.nativeResolution.multiply(scale).y) {
-                return this.nativeResolution.multiply(scale);
+            if (window.innerWidth >= multiply(this.nativeResolution, scale).x && window.innerHeight >= multiply(this.nativeResolution, scale).y) {
+                return Vector.fromData(multiply(this.nativeResolution, scale));
             }
         }
 
-        return this.nativeResolution;
+        return Vector.fromData(this.nativeResolution);
     }
 
     private get width(): number {

@@ -1,5 +1,6 @@
 import Rng from './Rng';
-import clamp from './clamp';
+import clamp from '../functions/clamp';
+import {randomFloat} from '../functions/range';
 
 export default class Range {
     constructor(
@@ -15,7 +16,14 @@ export default class Range {
         return clamp(value, this.min, this.max);
     }
 
+    randomFloat(): number {
+        return randomFloat(this, Rng.instance.rng);
+    }
+
+    /**
+     * @deprecated Use randomFloat instead.
+     */
     randomFloatBetween(): number {
-        return Rng.instance.randomFloatBetween(this.min, this.max);
+        return this.randomFloat();
     }
 }

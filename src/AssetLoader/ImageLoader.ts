@@ -1,6 +1,6 @@
 import CanvasSprite from '../Canvas/CanvasSprite';
 import Progress from './Progress';
-import Vector from '../Math/Vector';
+import {VectorData} from '../Math/data/VectorData';
 
 export default class ImageLoader {
     static readonly instance = new ImageLoader();
@@ -37,7 +37,7 @@ export default class ImageLoader {
         this.onProgressCallbacks.push(callback);
     }
 
-    fromName(image: string, offset: Vector, size: Vector, position: Vector): CanvasSprite {
+    fromName(image: string, offset: VectorData, size: VectorData, position: VectorData): CanvasSprite {
         return new CanvasSprite(ImageLoader.instance.getImage(image), offset, size, position);
     }
 

@@ -1,6 +1,6 @@
 import Listener from './Listener';
 import Rumble from './Rumble';
-import Vector from '../Math/Vector';
+import Vector from '../Math/classes/Vector';
 
 declare global {
     interface Gamepad {

@@ -2,7 +2,8 @@ import Button from './Button';
 import Font from '../Font/Font';
 import Mouse from '../Input/Mouse';
 import PressedState from '../Input/PressedState';
-import Vector from '../Math/Vector';
+import {VectorData} from '../Math/data/VectorData';
+import {addY} from '../Math/functions/vector';
 
 export default class TextButton extends Button {
     constructor(
@@ -11,7 +12,7 @@ export default class TextButton extends Button {
         mouse: Mouse,
         mouseState: PressedState,
         private readonly label: string,
-        position: Vector,
+        position: VectorData,
         callback: () => void,
     ) {
         super(image, mouse, mouseState, position, callback);
@@ -19,7 +20,7 @@ export default class TextButton extends Button {
 
     draw(ctx: CanvasRenderingContext2D): void {
         super.draw(ctx);
-        this.font.alignCenter().at(this.position.addY(4).addY(this.textOffset)).text(this.label).draw(ctx);
+        this.font.alignCenter().at(addY(addY(this.position, 4), this.textOffset)).text(this.label).draw(ctx);
     }
 
     private get textOffset(): number {

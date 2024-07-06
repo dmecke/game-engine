@@ -1,5 +1,5 @@
 import AnimationDefinition from './AnimationDefinition';
-import CompassDirection from '../Math/CompassDirection';
+import CompassDirection from '../Math/classes/CompassDirection';
 
 export default class AnimationType {
     constructor(

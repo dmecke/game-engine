@@ -1,4 +1,5 @@
 import Vector from './Vector';
+import {VectorData} from "../data/VectorData";
 
 export default class CompassDirection {
     private constructor(
@@ -51,7 +52,7 @@ export default class CompassDirection {
         ];
     }
 
-    static fromVector(vector: Vector): CompassDirection {
+    static fromVector(vector: VectorData): CompassDirection {
         // https://lemire.me/blog/2022/07/24/round-a-direction-vector-to-the-nearest-8-way-compass/
         const angle = (Math.round(4 * Math.atan2(vector.y, vector.x) / Math.PI + 8) % 8) * Math.PI / 4;
 

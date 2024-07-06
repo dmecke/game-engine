@@ -1,8 +1,10 @@
-import Area from '../Math/Area';
+import {contains, rect} from '../Math/functions/area';
 import CanvasSprite from '../Canvas/CanvasSprite';
 import Mouse from '../Input/Mouse';
 import PressedState from '../Input/PressedState';
-import Vector from '../Math/Vector';
+import Vector from '../Math/classes/Vector';
+import {VectorData} from '../Math/data/VectorData';
+import {subtractX} from '../Math/functions/vector';
 
 export default class Toggle {
     selected = false;
@@ -13,7 +15,7 @@ export default class Toggle {
         private readonly imageDisabled: HTMLImageElement,
         private readonly mouse: Mouse,
         private readonly mouseState: PressedState,
-        private readonly position: Vector,
+        private readonly position: VectorData,
         private readonly callback: () => void,
     ) {
     }
@@ -28,7 +30,7 @@ export default class Toggle {
             this.enabled ? this.imageEnabled : this.imageDisabled,
             this.offset,
             this.size,
-            this.position.subtractX(this.size.x / 2),
+            subtractX(this.position, this.size.x / 2),
         ).draw(ctx);
     }
 
@@ -56,7 +58,7 @@ export default class Toggle {
     }
 
     protected get isHovered(): boolean {
-        return new Area(this.position.subtractX(this.size.x / 2), this.size).contains(this.mouse.position);
+        return contains(rect(subtractX(this.position, this.size.x / 2), this.size), this.mouse.position);
     }
 
     private get size(): Vector {

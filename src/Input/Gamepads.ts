@@ -1,6 +1,6 @@
 import Gamepad from './Gamepad';
 import Rumble from './Rumble';
-import Vector from '../Math/Vector';
+import Vector from '../Math/classes/Vector';
 
 export default class Gamepads {
     private gamepads = new Map<number, Gamepad>();

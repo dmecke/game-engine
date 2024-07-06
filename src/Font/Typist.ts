@@ -1,5 +1,5 @@
-import Range from '../Math/Range';
-import Rng from '../Math/Rng';
+import Range from '../Math/classes/Range';
+import Rng from '../Math/classes/Rng';
 import SoundEffect from '../Audio/SoundEffect';
 
 export default class Typist {

@@ -1,8 +1,10 @@
-import Area from '../Math/Area';
+import {contains, rect} from '../Math/functions/area';
 import CanvasSprite from '../Canvas/CanvasSprite';
 import Mouse from '../Input/Mouse';
 import PressedState from '../Input/PressedState';
-import Vector from '../Math/Vector';
+import Vector from '../Math/classes/Vector';
+import {VectorData} from '../Math/data/VectorData';
+import {subtractX} from '../Math/functions/vector';
 
 export default abstract class Button {
     selected = false;
@@ -11,7 +13,7 @@ export default abstract class Button {
         private readonly image: HTMLImageElement,
         private readonly mouse: Mouse,
         protected readonly mouseState: PressedState,
-        protected readonly position: Vector,
+        protected readonly position: VectorData,
         private readonly callback: () => void,
     ) {
     }
@@ -25,7 +27,7 @@ export default abstract class Button {
             this.image,
             this.offset,
             this.size,
-            this.position.subtractX(this.size.x / 2),
+            subtractX(this.position, this.size.x / 2),
         ).draw(ctx);
     }
 
@@ -52,7 +54,10 @@ export default abstract class Button {
     }
 
     protected get isHovered(): boolean {
-        return new Area(this.position.subtractX(this.size.x / 2), this.size).contains(this.mouse.position);
+        return contains(rect(
+            subtractX(this.position, this.size.x / 2),
+            this.size,
+        ), this.mouse.position);
     }
 
     private get size(): Vector {

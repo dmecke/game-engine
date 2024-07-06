@@ -1,11 +1,11 @@
-import Vector from '../Math/Vector';
+import {VectorData} from '../Math/data/VectorData';
 
 export default class CanvasSprite {
     constructor(
         readonly image: HTMLImageElement,
-        private readonly offset: Vector,
-        private readonly size: Vector,
-        private readonly position: Vector,
+        private readonly offset: VectorData,
+        private readonly size: VectorData,
+        private readonly position: VectorData,
     ) {
     }
 

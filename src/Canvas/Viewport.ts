@@ -1,17 +1,19 @@
-import Area from '../Math/Area';
-import Vector from '../Math/Vector';
+import {divide, vec} from '../Math/functions/vector';
+import Area from '../Math/classes/Area';
+import Vector from '../Math/classes/Vector';
+import {VectorData} from '../Math/data/VectorData';
 
 export default class Viewport {
     constructor(
-        readonly size: Vector,
+        readonly size: VectorData,
     ) {
     }
 
     get center(): Vector {
-        return this.size.divide(2);
+        return Vector.fromData(divide(this.size, 2));
     }
 
     get area(): Area {
-        return new Area(Vector.null(), this.size);
+        return new Area(vec(), this.size);
     }
 }

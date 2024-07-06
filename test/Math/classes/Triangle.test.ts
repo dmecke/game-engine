@@ -1,6 +1,6 @@
-import Line from '../../src/Math/Line';
-import Triangle from '../../src/Math/Triangle';
-import Vector from '../../src/Math/Vector';
+import Line from '../../../src/Math/classes/Line';
+import Triangle from '../../../src/Math/classes/Triangle';
+import Vector from '../../../src/Math/classes/Vector';
 
 describe('Triangle', () => {
     it('can return its vertices', () => {

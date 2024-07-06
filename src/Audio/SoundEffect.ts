@@ -1,5 +1,5 @@
 import {Howl} from 'howler';
-import Vector from '../Math/Vector';
+import {VectorData} from '../Math/data/VectorData';
 
 export default class SoundEffect {
     private readonly soundEffect: Howl;
@@ -73,7 +73,7 @@ export default class SoundEffect {
         return this;
     }
 
-    at(position: Vector, maxDistance: number): this {
+    at(position: VectorData, maxDistance: number): this {
         this.soundEffect.pos(position.x, position.y, -0.5);
         this.soundEffect.pannerAttr({
             panningModel: 'HRTF',

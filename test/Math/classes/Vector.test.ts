@@ -1,4 +1,4 @@
-import Vector from '../../src/Math/Vector';
+import Vector from '../../../src/Math/classes/Vector';
 
 describe('Vector', () => {
     it('should return a null vector', () => {

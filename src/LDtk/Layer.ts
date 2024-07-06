@@ -1,9 +1,10 @@
-import Area from '../Math/Area';
+import {toString, vec} from '../Math/functions/vector';
 import Entity from './Entity';
 import {LayerInstance} from './quicktype';
 import Tile from './Tile';
 import Tileset from './Tileset';
-import Vector from '../Math/Vector';
+import Vector from '../Math/classes/Vector';
+import {VectorData} from '../Math/data/VectorData';
 
 export default class Layer {
     readonly tiles: Map<string, Tile> = new Map();
@@ -14,8 +15,8 @@ export default class Layer {
     ) {
         const tiles = this.layer.autoLayerTiles.concat(this.layer.gridTiles);
         tiles.forEach(tile => {
-            const position = new Vector(tile.px[0] / this.layer.__gridSize, tile.px[1] / this.layer.__gridSize);
-            const offset = new Vector(tile.src[0] / this.layer.__gridSize, tile.src[1] / this.layer.__gridSize);
+            const position = vec(tile.px[0] / this.layer.__gridSize, tile.px[1] / this.layer.__gridSize);
+            const offset = vec(tile.src[0] / this.layer.__gridSize, tile.src[1] / this.layer.__gridSize);
             const tags = tileset?.getTagsFor(tile.t) ?? [];
             const metadata = tileset?.getMetadataFor(tile.t) ?? {};
             this.tiles.set(position.toString(), new Tile(offset.x + offset.y * this.layer.__cWid, position, offset, tags, metadata));
@@ -63,19 +64,19 @@ export default class Layer {
             return new Entity(
                 entity.iid,
                 entity.__identifier,
-                new Vector(entity.px[0], entity.px[1]),
-                new Vector(entity.__pivot[0] * entity.width, entity.__pivot[1] * entity.height),
-                entity.__tile ? new Area(new Vector(entity.__tile.x, entity.__tile.y), new Vector(entity.__tile.w, entity.__tile.h)) : null,
+                vec(entity.px[0], entity.px[1]),
+                vec(entity.__pivot[0] * entity.width, entity.__pivot[1] * entity.height),
+                entity.__tile ? { position: vec(entity.__tile.x, entity.__tile.y), size: vec(entity.__tile.w, entity.__tile.h) } : null,
                 properties
             );
         });
     }
 
-    getTileAt(position: Vector): Tile|null {
-        return this.tiles.get(position.toString()) ?? null;
+    getTileAt(position: VectorData): Tile|null {
+        return this.tiles.get(toString(position)) ?? null;
     }
 
-    getIntAt(position: Vector): number {
+    getIntAt(position: VectorData): number {
         return this.layer.intGridCsv[position.x + position.y * this.layer.__cWid] ?? 0;
     }
 

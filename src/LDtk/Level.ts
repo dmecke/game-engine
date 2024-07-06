@@ -1,7 +1,7 @@
 import Entity from './Entity';
 import Layer from './Layer';
 import Tileset from './Tileset';
-import Vector from '../Math/Vector';
+import Vector from '../Math/classes/Vector';
 import {Level as qtLevel} from './quicktype';
 
 export default class Level {

@@ -1,4 +1,6 @@
+import {length, normalize} from '../functions/vector';
 import Vector from './Vector';
+import {VectorData} from '../data/VectorData';
 
 export default class CardinalDirection {
     private readonly direction: string;
@@ -44,15 +46,12 @@ export default class CardinalDirection {
         return new CardinalDirection(direction);
     }
 
-    static fromVector(vector: Vector): CardinalDirection {
-        if (vector.length === 0) {
+    static fromVector(vector: VectorData): CardinalDirection {
+        if (length(vector) === 0) {
             return CardinalDirection.none;
         }
 
-        const normalized = vector.normalize();
-
-        const x = normalized.x;
-        const y = normalized.y;
+        const {x, y} = normalize(vector);
 
         if (y === 0) {
             if (x > 0) {

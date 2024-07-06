@@ -1,12 +1,12 @@
 import Font from '../Font/Font';
 import TextAlign from '../Font/TextAlign';
-import Vector from '../Math/Vector';
+import {VectorData} from '../Math/data/VectorData';
 
 export default class Label {
     constructor(
         private readonly font: Font,
         private readonly text: string,
-        private readonly position: Vector,
+        private readonly position: VectorData,
         private readonly align: TextAlign = TextAlign.left,
         private readonly style: string = 'black',
     ) {

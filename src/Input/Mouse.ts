@@ -1,7 +1,9 @@
+import {divide, floor, vec} from '../Math/functions/vector';
 import Canvas from '../Canvas/Canvas';
 import ListenerId from './ListenerId';
 import MouseListener from './MouseListener';
-import Vector from '../Math/Vector';
+import Vector from '../Math/classes/Vector';
+import {VectorData} from '../Math/data/VectorData';
 
 declare global {
     interface Window {
@@ -22,7 +24,7 @@ export default class Mouse {
 
     private wheelListeners: Map<ListenerId, ((amount: number) => void)> = new Map();
 
-    private _position = Vector.null();
+    private _position = vec();
 
     constructor() {
         window.addEventListener('mousedown', event => this.onMouseDown(event));
@@ -31,21 +33,21 @@ export default class Mouse {
         window.addEventListener('wheel', event => this.onMouseWheel(event));
     }
 
-    onClicked(button: number, callback: (position: Vector) => void): ListenerId {
+    onClicked(button: number, callback: (position: VectorData) => void): ListenerId {
         const listenerId = new ListenerId();
         this.clickedListeners.set(listenerId, new MouseListener(button, callback));
 
         return listenerId;
     }
 
-    onDown(button: number, callback: (position: Vector) => void): ListenerId {
+    onDown(button: number, callback: (position: VectorData) => void): ListenerId {
         const listenerId = new ListenerId();
         this.downListeners.set(listenerId, new MouseListener(button, callback));
 
         return listenerId;
     }
 
-    onReleased(button: number, callback: (position: Vector) => void): ListenerId {
+    onReleased(button: number, callback: (position: VectorData) => void): ListenerId {
         const listenerId = new ListenerId();
         this.releasedListeners.set(listenerId, new MouseListener(button, callback));
 
@@ -130,7 +132,7 @@ export default class Mouse {
     }
 
     get position(): Vector {
-        return this._position;
+        return Vector.fromData(this._position);
     }
 
     private onMouseDown(event: MouseEvent): void {
@@ -165,14 +167,14 @@ export default class Mouse {
         event.preventDefault();
     }
 
-    private calculatePosition(event: MouseEvent): Vector {
+    private calculatePosition(event: MouseEvent): VectorData {
         if (window.canvas.canvas.clientWidth === 0) {
-            return Vector.null();
+            return vec();
         }
 
-        return new Vector(
+        return floor(divide(vec(
             event.clientX - window.canvas.canvas.getBoundingClientRect().left,
             event.clientY - window.canvas.canvas.getBoundingClientRect().top,
-        ).divide(window.canvas.canvas.clientWidth / window.canvas.canvas.width).floor();
+        ), window.canvas.canvas.clientWidth / window.canvas.canvas.width));
     }
 }

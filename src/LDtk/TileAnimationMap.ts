@@ -1,7 +1,7 @@
 import Layer from './Layer';
 import Tile from './Tile';
 import TileAnimation from './TileAnimation';
-import Vector from '../Math/Vector';
+import {VectorData} from '../Math/data/VectorData';
 
 export default class TileAnimationMap {
     private readonly animations: Map<string, string> = new Map();
@@ -22,7 +22,7 @@ export default class TileAnimationMap {
         return [...this.animations.values()].map(animation => this.getAnimationByName(animation));
     }
 
-    at(position: Vector): TileAnimation|null {
+    at(position: VectorData): TileAnimation|null {
         const animation = this.animations.get(`${position.x}|${position.y}`);
         if (!animation) {
             return null;
@@ -48,7 +48,7 @@ export default class TileAnimationMap {
                 throw new Error(`Unknown animation: "${name}".`);
             }
 
-            tileAnimation = new TileAnimation(definition.frames, definition.frameDuration, new Vector(definition.offset.x, definition.offset.y));
+            tileAnimation = new TileAnimation(definition.frames, definition.frameDuration, definition.offset);
             this.tileAnimations.set(name, tileAnimation);
         }
 
