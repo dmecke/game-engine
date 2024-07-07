@@ -19,7 +19,7 @@ export default class Layer {
             const offset = vec(tile.src[0] / this.layer.__gridSize, tile.src[1] / this.layer.__gridSize);
             const tags = tileset?.getTagsFor(tile.t) ?? [];
             const metadata = tileset?.getMetadataFor(tile.t) ?? {};
-            this.tiles.set(position.toString(), new Tile(offset.x + offset.y * this.layer.__cWid, position, offset, tags, metadata));
+            this.tiles.set(toString(position), new Tile(offset.x + offset.y * this.layer.__cWid, position, offset, tags, metadata));
         });
     }
 

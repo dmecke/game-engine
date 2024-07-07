@@ -1,4 +1,4 @@
-import {length, normalize} from '../functions/vector';
+import {length, normalize, toString} from '../functions/vector';
 import Vector from './Vector';
 import {VectorData} from '../data/VectorData';
 
@@ -86,7 +86,7 @@ export default class CardinalDirection {
             return CardinalDirection.north;
         }
 
-        throw new Error('Could not calculate direction for "' + vector.toString() + '".');
+        throw new Error(`Could not calculate direction for "${toString(vector)}".`);
     }
 
     equals(other: CardinalDirection): boolean {
