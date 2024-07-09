@@ -1,9 +1,11 @@
+import {fromVector, toVector} from '../functions/compassDirection';
+import {CompassDirectionData} from '../data/CompassDirectionData';
 import Vector from './Vector';
 import {VectorData} from '../data/VectorData';
 
 export default class CompassDirection {
     private constructor(
-        private readonly direction: string,
+        private readonly direction: CompassDirectionData,
     ) {
     }
 
@@ -53,41 +55,20 @@ export default class CompassDirection {
     }
 
     static fromVector(vector: VectorData): CompassDirection {
-        // https://lemire.me/blog/2022/07/24/round-a-direction-vector-to-the-nearest-8-way-compass/
-        const angle = (Math.round(4 * Math.atan2(vector.y, vector.x) / Math.PI + 8) % 8) * Math.PI / 4;
-
-        const x = Math.round(Math.cos(angle));
-        const y = Math.round(Math.sin(angle));
-
-        let direction = '';
-        if (y === -1) {
-            direction += 'n';
-        }
-        if (y === 1) {
-            direction += 's';
-        }
-        if (x === -1) {
-            direction += 'w';
-        }
-        if (x === 1) {
-            direction += 'e';
-        }
-
-        return new CompassDirection(direction);
+        return new CompassDirection(fromVector(vector));
     }
 
-    static fromString(direction: string): CompassDirection {
+    static fromString(direction: CompassDirectionData): CompassDirection {
         return new CompassDirection(direction);
     }
 
     get vector(): Vector {
-        const x = this.direction.includes('e') ? 1 : this.direction.includes('w') ? -1 : 0;
-        const y = this.direction.includes('s') ? 1 : this.direction.includes('n') ? -1 : 0;
+        const {x, y} = toVector(this.direction);
 
         return new Vector(x, y);
     }
 
-    toString(): string {
+    toString(): CompassDirectionData {
         return this.direction;
     }
 }
