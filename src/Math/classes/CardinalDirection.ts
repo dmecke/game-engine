@@ -1,12 +1,12 @@
-import {length, normalize, toString} from '../functions/vector';
+import {clockwise, counterClockwise, flip, fromVector, toVector} from '../functions/cardinalDirection';
+import {CardinalDirectionData} from '../data/CardinalDirectionData';
 import Vector from './Vector';
 import {VectorData} from '../data/VectorData';
 
 export default class CardinalDirection {
-    private readonly direction: string;
-
-    private constructor(direction: string) {
-        this.direction = direction;
+    private constructor(
+        private readonly direction: CardinalDirectionData,
+    ) {
     }
 
     static get east(): CardinalDirection {
@@ -38,7 +38,7 @@ export default class CardinalDirection {
         ];
     }
 
-    static fromString(direction: string): CardinalDirection {
+    static fromString(direction: CardinalDirectionData): CardinalDirection {
         if (['-', 'e', 'n', 'w', 's'].indexOf(direction) === -1) {
             throw new Error('Invalid direction: "' + direction + '".');
         }
@@ -47,46 +47,7 @@ export default class CardinalDirection {
     }
 
     static fromVector(vector: VectorData): CardinalDirection {
-        if (length(vector) === 0) {
-            return CardinalDirection.none;
-        }
-
-        const {x, y} = normalize(vector);
-
-        if (y === 0) {
-            if (x > 0) {
-                return CardinalDirection.east;
-            }
-
-            if (x < 0) {
-                return CardinalDirection.west;
-            }
-        }
-
-        if (x === 0) {
-            if (y > 0) {
-                return CardinalDirection.south;
-            }
-
-            if (y < 0) {
-                return CardinalDirection.north;
-            }
-        }
-
-        if (x > 0 && Math.abs(x) >= Math.abs(y)) {
-            return CardinalDirection.east;
-        }
-        if (x < 0 && Math.abs(x) >= Math.abs(y)) {
-            return CardinalDirection.west;
-        }
-        if (y > 0 && Math.abs(y) >= Math.abs(x)) {
-            return CardinalDirection.south;
-        }
-        if (y < 0 && Math.abs(y) >= Math.abs(x)) {
-            return CardinalDirection.north;
-        }
-
-        throw new Error(`Could not calculate direction for "${toString(vector)}".`);
+        return new CardinalDirection(fromVector(vector));
     }
 
     equals(other: CardinalDirection): boolean {
@@ -114,70 +75,21 @@ export default class CardinalDirection {
     }
 
     get vector(): Vector {
-        switch (this.direction) {
-            case '-':
-                return new Vector(0, 0);
+        const {x, y} = toVector(this.direction);
 
-            case 'e':
-                return new Vector(1, 0);
-
-            case 's':
-                return new Vector(0, 1);
-
-            case 'w':
-                return new Vector(-1, 0);
-
-            case 'n':
-                return new Vector(0, -1);
-        }
-
-        throw new Error('Invalid direction: "' + this.direction + '".');
+        return new Vector(x, y);
     }
 
     get flip(): CardinalDirection {
-        return CardinalDirection.fromVector(this.vector.multiply(-1));
+        return new CardinalDirection(flip(this.direction));
     }
 
     get clockwise(): CardinalDirection {
-        switch (this.direction) {
-            case '-':
-                return CardinalDirection.none;
-
-            case 'e':
-                return CardinalDirection.south;
-
-            case 's':
-                return CardinalDirection.west;
-
-            case 'w':
-                return CardinalDirection.north;
-
-            case 'n':
-                return CardinalDirection.east;
-        }
-
-        throw new Error('Invalid direction: "' + this.direction + '".');
+        return new CardinalDirection(clockwise(this.direction));
     }
 
     get counterClockwise(): CardinalDirection {
-        switch (this.direction) {
-            case '-':
-                return CardinalDirection.none;
-
-            case 'e':
-                return CardinalDirection.north;
-
-            case 's':
-                return CardinalDirection.east;
-
-            case 'w':
-                return CardinalDirection.south;
-
-            case 'n':
-                return CardinalDirection.west;
-        }
-
-        throw new Error('Invalid direction: "' + this.direction + '".');
+        return new CardinalDirection(counterClockwise(this.direction));
     }
 
     toString(): string {
