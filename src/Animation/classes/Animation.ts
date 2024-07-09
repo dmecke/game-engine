@@ -1,15 +1,41 @@
+import {getIndex, getOffset} from '../functions/animation';
+import {AnimationData} from '../data/AnimationData';
 import AnimationType from './AnimationType';
+import CompassDirection from '../../Math/classes/CompassDirection';
+import Vector from '../../Math/classes/Vector';
 
 export default class Animation {
-    timer = 0;
+    private _type: AnimationType;
     private frameChangedCallbacks: ((frame: number) => void)[] = [];
     private frameChangedToCallbacks: Map<number, (() => void)[]> = new Map();
     private endedCallbacks: (() => void)[] = [];
-    private ended = false;
 
     constructor(
-        private _type: AnimationType,
+        private data: AnimationData,
     ) {
+        this._type = new AnimationType(data.definition);
+    }
+
+    private get timer(): number {
+        return this.data.timer;
+    }
+
+    private set timer(timer: number) {
+        this.data.timer = timer;
+    }
+
+    private get ended(): boolean {
+        return this.data.ended;
+    }
+
+    private set ended(ended: boolean) {
+        this.data.ended = ended;
+    }
+
+    getOffset(direction: CompassDirection): Vector {
+        const {x, y} = getOffset(this.data, direction.toString());
+
+        return new Vector(x, y);
     }
 
     onFrameChanged(callback: (frame: number) => void): void {
@@ -53,7 +79,7 @@ export default class Animation {
     }
 
     get index(): number {
-        return Math.floor(this.timer / this.type.frameDuration) % this.type.frames;
+        return getIndex(this.data);
     }
 
     get type(): AnimationType {

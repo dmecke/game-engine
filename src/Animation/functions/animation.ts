@@ -1,0 +1,16 @@
+import {AnimationData} from '../data/AnimationData';
+import {CompassDirectionData} from '../../Math/data/CompassDirectionData';
+import {VectorData} from '../../Math/data/VectorData';
+import {directionMapping} from './animationType';
+import {vec} from '../../Math/functions/vector';
+
+export function getOffset(animation: AnimationData, direction: CompassDirectionData): VectorData {
+    return vec(
+        getIndex(animation),
+        directionMapping(animation.definition.directionMapping, direction),
+    );
+}
+
+export function getIndex(animation: AnimationData) {
+    return Math.floor(animation.timer / animation.definition.frameDuration) % animation.definition.frames;
+}
