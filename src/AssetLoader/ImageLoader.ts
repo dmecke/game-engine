@@ -1,4 +1,4 @@
-import CanvasSprite from '../Canvas/CanvasSprite';
+import CanvasSprite from '../Canvas/classes/CanvasSprite';
 import Progress from './Progress';
 import {VectorData} from '../Math/data/VectorData';
 

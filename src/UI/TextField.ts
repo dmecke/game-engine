@@ -1,6 +1,6 @@
 import {add, vec} from '../Math/functions/vector';
 import {contains, rect} from '../Math/functions/area';
-import CanvasSprite from '../Canvas/CanvasSprite';
+import CanvasSprite from '../Canvas/classes/CanvasSprite';
 import Font from '../Font/Font';
 import Mouse from '../Input/Mouse';
 import PressedState from '../Input/PressedState';

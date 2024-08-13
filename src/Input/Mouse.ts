@@ -1,5 +1,5 @@
 import {divide, floor, vec} from '../Math/functions/vector';
-import Canvas from '../Canvas/Canvas';
+import Canvas from '../Canvas/classes/Canvas';
 import ListenerId from './ListenerId';
 import MouseListener from './MouseListener';
 import Vector from '../Math/classes/Vector';

@@ -1,4 +1,4 @@
-import {VectorData} from '../Math/data/VectorData';
+import {VectorData} from '../../Math/data/VectorData';
 
 export default class CanvasSprite {
     constructor(

@@ -1,5 +1,5 @@
-import CanvasSprite from '../../src/Canvas/CanvasSprite';
-import {vec} from '../../src/Math/functions/vector';
+import CanvasSprite from '../../../src/Canvas/classes/CanvasSprite';
+import {vec} from '../../../src/Math/functions/vector';
 
 describe('CanvasSprite', () => {
     it('should draw the sprite on the canvas', () => {
