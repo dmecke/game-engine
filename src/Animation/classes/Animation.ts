@@ -1,4 +1,4 @@
-import {getIndex, getOffset} from '../functions/animation';
+import {getIndex, getOffset, update} from '../functions/animation';
 import {AnimationData} from '../data/AnimationData';
 import AnimationType from './AnimationType';
 import CompassDirection from '../../Math/classes/CompassDirection';
@@ -57,11 +57,8 @@ export default class Animation {
     }
 
     update(): void {
-        if (this.ended) {
-            return;
-        }
+        this.data = update(this.data);
 
-        this.timer++;
         if (this.timer % this.type.frameDuration === 0) {
             this.frameChangedCallbacks.forEach(callback => callback(this.index));
             const map = this.frameChangedToCallbacks.get(this.index);
@@ -71,10 +68,6 @@ export default class Animation {
         }
         if (this.timer % (this.type.frames * this.type.frameDuration) === 0) {
             this.endedCallbacks.forEach(callback => callback());
-            if (!this._type.loops) {
-                this.ended = true;
-                this.timer--;
-            }
         }
     }
 
