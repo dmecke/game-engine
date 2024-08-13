@@ -9,7 +9,7 @@ export default class CanvasSprite {
     ) {
     }
 
-    draw(ctx: CanvasRenderingContext2D): void {
+    draw(ctx: CanvasRenderingContext2D, scale = 1): void {
         ctx.drawImage(
             this.image,
             this.offset.x,
@@ -18,8 +18,8 @@ export default class CanvasSprite {
             this.size.y,
             this.position.x,
             this.position.y,
-            this.size.x,
-            this.size.y,
+            this.size.x * scale,
+            this.size.y * scale,
         );
     }
 }
