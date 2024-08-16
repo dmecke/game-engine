@@ -56,17 +56,17 @@ export default class Animation {
         this.endedCallbacks.push(callback);
     }
 
-    update(): void {
-        this.data = update(this.data);
+    update(speed = 1): void {
+        this.data = update(this.data, speed);
 
-        if (this.timer % this.type.frameDuration === 0) {
+        if (Math.floor(this.timer) % this.type.frameDuration === 0) {
             this.frameChangedCallbacks.forEach(callback => callback(this.index));
             const map = this.frameChangedToCallbacks.get(this.index);
             if (map) {
                 map.forEach(callback => callback());
             }
         }
-        if (this.timer % (this.type.frames * this.type.frameDuration) === 0) {
+        if (Math.floor(this.timer) % (this.type.frames * this.type.frameDuration) === 0) {
             this.endedCallbacks.forEach(callback => callback());
         }
     }

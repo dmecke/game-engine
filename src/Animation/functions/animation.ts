@@ -15,16 +15,16 @@ export function getIndex(animation: AnimationData) {
     return Math.floor(animation.timer / animation.definition.frameDuration) % animation.definition.frames;
 }
 
-export function update(animation: AnimationData): AnimationData {
+export function update(animation: AnimationData, speed = 1): AnimationData {
     if (animation.ended) {
         return animation;
     }
 
-    animation.timer++;
-    if (animation.timer % (animation.definition.frames * animation.definition.frameDuration) === 0) {
+    animation.timer += speed;
+    if (Math.floor(animation.timer) % (animation.definition.frames * animation.definition.frameDuration) === 0) {
         if (!animation.definition.loops) {
             animation.ended = true;
-            animation.timer--;
+            animation.timer -= speed;
         }
     }
 
