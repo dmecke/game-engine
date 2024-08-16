@@ -1,5 +1,5 @@
 import {Howl} from 'howler';
-import {VectorData} from '../Math/data/VectorData';
+import {VectorData} from '../../Math/data/VectorData';
 
 export default class SoundEffect {
     private readonly soundEffect: Howl;

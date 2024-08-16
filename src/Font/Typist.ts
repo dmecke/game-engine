@@ -1,6 +1,6 @@
 import Range from '../Math/classes/Range';
 import Rng from '../Math/classes/Rng';
-import SoundEffect from '../Audio/SoundEffect';
+import SoundEffect from '../Audio/classes/SoundEffect';
 
 export default class Typist {
     private speed = 0.5;
