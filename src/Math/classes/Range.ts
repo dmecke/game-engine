@@ -1,4 +1,4 @@
-import Rng from './Rng';
+import Rng from '../../Rng/classes/Rng';
 import clamp from '../functions/clamp';
 import {randomFloat} from '../functions/range';
 

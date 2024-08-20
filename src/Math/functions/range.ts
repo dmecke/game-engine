@@ -1,7 +1,7 @@
 import {RangeData} from '../data/RangeData';
-import {RngData} from '../data/RngData';
+import {RngData} from '../../Rng/data/RngData';
 import clampScalar from '../functions/clamp';
-import {randomFloatBetween} from './rng';
+import {randomFloatBetween} from '../../Rng/functions/rng';
 
 export function clamp(range: RangeData, value: number): number {
     return clampScalar(value, range.min, range.max);

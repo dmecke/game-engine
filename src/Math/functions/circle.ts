@@ -1,8 +1,8 @@
 import {addX, addY, distanceTo} from './vector';
 import {CircleData} from '../data/CircleData';
-import {RngData} from '../data/RngData';
+import {RngData} from '../../Rng/data/RngData';
 import {VectorData} from '../data/VectorData';
-import {randomFloatBetween} from './rng';
+import {randomFloatBetween} from '../../Rng/functions/rng';
 
 export function diameter(circle: CircleData) {
     return circle.radius * 2;

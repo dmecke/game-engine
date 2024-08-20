@@ -1,6 +1,6 @@
 import {contains, diameter, randomPoint} from '../functions/circle';
 import {CircleData} from '../data/CircleData';
-import Rng from './Rng';
+import Rng from '../../Rng/classes/Rng';
 import Vector from './Vector';
 import {VectorData} from '../data/VectorData';
 import {vec} from '../functions/vector';

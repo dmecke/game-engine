@@ -1,8 +1,8 @@
 import {add, multiply, vec} from '../Math/functions/vector';
-import Rng from '../Math/classes/Rng';
+import Rng from '../Rng/classes/Rng';
 import Vector from '../Math/classes/Vector';
 import {VectorData} from '../Math/data/VectorData';
-import {randomIntBetween} from '../Math/functions/rng';
+import {randomIntBetween} from '../Rng/functions/rng';
 
 export default class ScreenShake {
     constructor(

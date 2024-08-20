@@ -1,10 +1,10 @@
 import {add as addVector, divide as divideVector, floor as floorVector, multiply, subtract as subtractVector, toString as toStringVector, vec} from './vector';
 import {AreaData} from '../data/AreaData';
 import {LineData} from '../data/LineData';
-import {RngData} from '../data/RngData';
+import {RngData} from '../../Rng/data/RngData';
 import {VectorData} from '../data/VectorData';
 import {line} from './line';
-import {randomIntBetween} from './rng';
+import {randomIntBetween} from '../../Rng/functions/rng';
 
 export function rect(position: VectorData, size: VectorData): AreaData {
     return {
