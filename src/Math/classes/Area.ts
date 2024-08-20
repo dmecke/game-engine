@@ -1,7 +1,6 @@
-import {add, area, around, bottom, bottomLeft, bottomRight, center, contains, containsOneOf, divide, expand, floor, getRandomPoint, intersection, left, lines, overlaps, right, shrink, subtract, toString, top, topLeft, topRight, vertices} from '../functions/area';
+import {add, area, around, bottom, bottomLeft, bottomRight, center, contains, containsOneOf, divide, expand, floor, intersection, left, lines, overlaps, right, shrink, subtract, toString, top, topLeft, topRight, vertices} from '../functions/area';
 import {AreaData} from '../data/AreaData';
 import Line from './Line';
-import Rng from '../../Rng/classes/Rng';
 import Vector from './Vector';
 import {VectorData} from '../data/VectorData';
 
@@ -117,9 +116,5 @@ export default class Area {
 
     get area(): number {
         return area(this);
-    }
-
-    getRandomPoint(): Vector {
-        return Vector.fromData(getRandomPoint(this, Rng.instance.rng));
     }
 }

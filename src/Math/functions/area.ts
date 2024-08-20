@@ -1,10 +1,8 @@
 import {add as addVector, divide as divideVector, floor as floorVector, multiply, subtract as subtractVector, toString as toStringVector, vec} from './vector';
 import {AreaData} from '../data/AreaData';
 import {LineData} from '../data/LineData';
-import {RngData} from '../../Rng/data/RngData';
 import {VectorData} from '../data/VectorData';
 import {line} from './line';
-import {randomIntBetween} from '../../Rng/functions/rng';
 
 export function rect(position: VectorData, size: VectorData): AreaData {
     return {
@@ -190,11 +188,4 @@ export function overlaps(area: AreaData, other: AreaData): boolean {
 
 export function area(area: AreaData): number {
     return area.size.x * area.size.y;
-}
-
-export function getRandomPoint(area: AreaData, rng: RngData): VectorData {
-    return vec(
-        randomIntBetween(rng, area.position.x, area.position.x + area.size.x - 1),
-        randomIntBetween(rng, area.position.y, area.position.y + area.size.y - 1),
-    );
 }

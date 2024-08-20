@@ -1,5 +1,9 @@
-import {chance, choose, chooseMultiple, randomFloat, randomFloatBetween, randomInt, randomIntBetween, rng} from '../functions/rng';
+import {chance, choose, chooseMultiple, getRandomPointInArea, randomFloat, randomFloatBetween, randomFloatInRange, randomInt, randomIntBetween, randomPointInCircle, rng} from '../functions/rng';
+import Area from '../../Math/classes/Area';
+import Circle from '../../Math/classes/Circle';
+import Range from '../../Math/classes/Range';
 import {RngData} from '../data/RngData';
+import Vector from '../../Math/classes/Vector';
 
 export default class Rng {
     static readonly instance = new Rng();
@@ -36,5 +40,17 @@ export default class Rng {
 
     chooseMultiple<T>(array: T[], amount: number): T[] {
         return chooseMultiple(this.rng, array, amount);
+    }
+
+    randomFloatInRange(range: Range): number {
+        return randomFloatInRange(Rng.instance.rng, range);
+    }
+
+    randomPointInCircle(circle: Circle): Vector {
+        return Vector.fromData(randomPointInCircle(Rng.instance.rng, circle));
+    }
+
+    randomPointInArea(area: Area): Vector {
+        return Vector.fromData(getRandomPointInArea(Rng.instance.rng, area));
     }
 }

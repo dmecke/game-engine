@@ -230,16 +230,4 @@ describe('Area', () => {
 
         expect(area.toString()).toEqual('0|0 - 9|4');
     });
-
-    it('should return a random point inside the area', () => {
-        const area = new Area(new Vector(10, 10), new Vector(20, 20));
-        for (let i = 0; i < 10; i++) {
-            const point = area.getRandomPoint();
-
-            expect(point.x).toBeGreaterThanOrEqual(area.position.x);
-            expect(point.x).toBeLessThanOrEqual(area.position.x + area.size.x - 1);
-            expect(point.y).toBeGreaterThanOrEqual(area.position.y);
-            expect(point.y).toBeLessThanOrEqual(area.position.y + area.size.y - 1);
-        }
-    });
 });

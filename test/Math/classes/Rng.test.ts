@@ -1,4 +1,8 @@
-import Rng from '../../../src/Math/classes/Rng';
+import Area from '../../../src/Math/classes/Area';
+import Circle from '../../../src/Math/classes/Circle';
+import Range from '../../../src/Math/classes/Range';
+import Rng from '../../../src/Rng/classes/Rng';
+import Vector from '../../../src/Math/classes/Vector';
 
 describe('Rng', () => {
     it('should create a new instance of Rng', () => {
@@ -94,5 +98,38 @@ describe('Rng', () => {
         expect(['apple', 'banana', 'orange']).toContain(result[0]);
         expect(['apple', 'banana', 'orange']).toContain(result[1]);
         expect(result[0]).not.toEqual(result[1]);
+    });
+
+    it('generates a random float in a range', () => {
+        const range = new Range(3, 5);
+
+        for (let i = 0; i < 10; i++) {
+            const randomFloat = Rng.instance.randomFloatInRange(range);
+
+            expect(randomFloat).toBeGreaterThanOrEqual(range.min);
+            expect(randomFloat).toBeLessThanOrEqual(range.max);
+        }
+    });
+
+    it('generates a random point within a circle\'s its radius', () => {
+        const circle = new Circle(new Vector(0, 0), 5);
+
+        for (let i = 0; i < 10; i++) {
+            const randomPoint = Rng.instance.randomPointInCircle(circle);
+
+            expect(circle.contains(randomPoint)).toBe(true);
+        }
+    });
+
+    it('should return a random point inside an area', () => {
+        const area = new Area(new Vector(10, 10), new Vector(20, 20));
+        for (let i = 0; i < 10; i++) {
+            const point = Rng.instance.randomPointInArea(area);
+
+            expect(point.x).toBeGreaterThanOrEqual(area.position.x);
+            expect(point.x).toBeLessThanOrEqual(area.position.x + area.size.x - 1);
+            expect(point.y).toBeGreaterThanOrEqual(area.position.y);
+            expect(point.y).toBeLessThanOrEqual(area.position.y + area.size.y - 1);
+        }
     });
 });

@@ -1,4 +1,9 @@
+import {addX, addY, vec} from '../../Math/functions/vector';
+import {AreaData} from '../../Math/data/AreaData';
+import {CircleData} from '../../Math/data/CircleData';
+import {RangeData} from '../../Math/data/RangeData';
 import {RngData} from '../data/RngData';
+import {VectorData} from '../../Math/data/VectorData';
 import seedrandom from 'seedrandom';
 
 export function rng(): RngData {
@@ -43,4 +48,22 @@ export function chooseMultiple<T>(rng: RngData, array: T[], amount: number): T[]
     }
 
     return result;
+}
+
+export function randomFloatInRange(rng: RngData, range: RangeData): number {
+    return randomFloatBetween(rng, range.min, range.max);
+}
+
+export function randomPointInCircle(rng: RngData, circle: CircleData): VectorData {
+    const r = circle.radius * Math.sqrt(randomFloatBetween(rng, 0, 1));
+    const theta = randomFloatBetween(rng, 0, 1) * 2 * Math.PI;
+
+    return addY(addX(circle.position, r * Math.cos(theta)), r * Math.sin(theta));
+}
+
+export function getRandomPointInArea(rng: RngData, area: AreaData): VectorData {
+    return vec(
+        randomIntBetween(rng, area.position.x, area.position.x + area.size.x - 1),
+        randomIntBetween(rng, area.position.y, area.position.y + area.size.y - 1),
+    );
 }

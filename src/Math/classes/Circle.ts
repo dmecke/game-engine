@@ -1,7 +1,5 @@
-import {contains, diameter, randomPoint} from '../functions/circle';
+import {contains, diameter} from '../functions/circle';
 import {CircleData} from '../data/CircleData';
-import Rng from '../../Rng/classes/Rng';
-import Vector from './Vector';
 import {VectorData} from '../data/VectorData';
 import {vec} from '../functions/vector';
 
@@ -29,9 +27,5 @@ export default class Circle {
 
     contains(position: VectorData): boolean {
         return contains(this, position);
-    }
-
-    randomPoint(): Vector {
-        return Vector.fromData(randomPoint(this, Rng.instance.rng));
     }
 }
