@@ -1,7 +1,5 @@
 import {RngData} from '../data/RngData';
-
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const seedrandom = require('seedrandom');
+import seedrandom from 'seedrandom';
 
 export function rng(): RngData {
     return {
