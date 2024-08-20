@@ -2,7 +2,8 @@
     "compilerOptions": {
         "target": "es2017",
         "outDir": "./lib",
-        "module": "commonjs",
+        "module": "ESNext",
+        "moduleResolution": "Node",
         "declaration": true,
         "strict": true,
         "downlevelIteration": true,
