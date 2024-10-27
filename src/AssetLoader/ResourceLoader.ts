@@ -7,6 +7,7 @@ export default class ResourceLoader {
     progress = new Progress(0);
     private onProgressCallbacks: ((progress: Progress) => void)[] = [];
 
+    // @todo check if https://github.com/kevglass/dusk-scorchedturf/blob/main/src/lib/assets.ts can help avoid the loading files
     static load(images: string[], audio: string[]): Promise<[void, void]> {
         ResourceLoader.instance.progress = new Progress(images.length + audio.length);
         ImageLoader.instance.onProgress(() => {
