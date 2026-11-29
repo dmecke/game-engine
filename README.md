@@ -16,5 +16,8 @@ npm install @dmecke/game-engine
 
 ## Publish new version to NPM
 ```shell
+pnpm version <patch|minor|major>
 pnpm publish --access=public
 ```
+
+`pnpm version` bumps, commits, tags and pushes; `pnpm publish` publishes whatever version is in `package.json`.
