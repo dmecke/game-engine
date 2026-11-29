@@ -1,11 +1,12 @@
 {
     "compilerOptions": {
         "target": "es2017",
+        "lib": ["ES2020", "DOM", "DOM.Iterable"],
+        "rootDir": "./src",
         "module": "ESNext",
         "moduleResolution": "Bundler",
         "strict": true,
         "declaration": true,
-        "downlevelIteration": true,
         "outDir": "./lib",
         "esModuleInterop": true
     },
