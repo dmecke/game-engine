@@ -56,6 +56,7 @@ export default class Animation {
     }
 
     update(speed = 1): void {
+        const wasEnded = this.ended;
         this.data = update(this.data, speed);
 
         if (Math.floor(this.timer) % this.type.frameDuration === 0) {
@@ -65,7 +66,10 @@ export default class Animation {
                 map.forEach(callback => callback());
             }
         }
-        if (Math.floor(this.timer) % (this.type.frames * this.type.frameDuration) === 0) {
+        const loopCompleted = Math.floor(this.timer) % (this.type.frames * this.type.frameDuration) === 0;
+        // A non-looping animation steps its timer back off the boundary when it ends, so loopCompleted misses that update.
+        const justEnded = this.ended && !wasEnded;
+        if (loopCompleted || justEnded) {
             this.endedCallbacks.forEach(callback => callback());
         }
     }

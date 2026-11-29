@@ -74,6 +74,22 @@ describe('Animation', () => {
         });
     });
 
+    describe('with a non-looping type', () => {
+        it('notifies ended listeners once when the animation ends', () => {
+            const animation = new Animation(createData({...attack, loops: false}));
+            const onEnded = jest.fn();
+            animation.onEnded(onEnded);
+
+            updateTimes(animation, 9);
+
+            expect(onEnded).not.toHaveBeenCalled();
+
+            updateTimes(animation, 21);
+
+            expect(onEnded).toHaveBeenCalledTimes(1);
+        });
+    });
+
     it('returns the same type instance until the type changes', () => {
         const animation = new Animation(createData(idle));
 
