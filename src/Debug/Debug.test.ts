@@ -1,4 +1,5 @@
-import Debug from '../../src/Debug/Debug';
+import {describe, expect, it} from 'vitest';
+import Debug from './Debug';
 
 describe('Debug', () => {
     it('set should set the value for the given key', () => {

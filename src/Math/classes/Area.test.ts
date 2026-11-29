@@ -1,6 +1,7 @@
-import Area from '../../../src/Math/classes/Area';
-import Line from '../../../src/Math/classes/Line';
-import Vector from '../../../src/Math/classes/Vector';
+import {describe, expect, it} from 'vitest';
+import Area from './Area';
+import Line from './Line';
+import Vector from './Vector';
 
 describe('Area', () => {
     it('should create an Area object with the given position and size', () => {

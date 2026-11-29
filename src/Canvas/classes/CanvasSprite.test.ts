@@ -1,5 +1,6 @@
-import CanvasSprite from '../../../src/Canvas/classes/CanvasSprite';
-import {vec} from '../../../src/Math/functions/vector';
+import {describe, expect, it, vi} from 'vitest';
+import CanvasSprite from './CanvasSprite';
+import {vec} from '../../Math/functions/vector';
 
 describe('CanvasSprite', () => {
     it('should draw the sprite on the canvas', () => {
@@ -10,7 +11,7 @@ describe('CanvasSprite', () => {
         const sprite = new CanvasSprite(image, offset, size, position);
 
         const ctx = {
-            drawImage: jest.fn(),
+            drawImage: vi.fn(),
         } as unknown as CanvasRenderingContext2D;
 
         sprite.draw(ctx);

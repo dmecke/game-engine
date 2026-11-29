@@ -1,4 +1,5 @@
-import radToDeg from '../../../src/Math/functions/radToDeg';
+import {describe, expect, it} from 'vitest';
+import radToDeg from './radToDeg';
 
 describe('radToDeg', () => {
     it('converts radians to degrees', () => {

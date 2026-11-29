@@ -1,8 +1,9 @@
-import Area from '../../../src/Math/classes/Area';
-import Circle from '../../../src/Math/classes/Circle';
-import Range from '../../../src/Math/classes/Range';
-import Rng from '../../../src/Rng/classes/Rng';
-import Vector from '../../../src/Math/classes/Vector';
+import {describe, expect, it} from 'vitest';
+import Area from '../../Math/classes/Area';
+import Circle from '../../Math/classes/Circle';
+import Range from '../../Math/classes/Range';
+import Rng from './Rng';
+import Vector from '../../Math/classes/Vector';
 
 describe('Rng', () => {
     it('should create a new instance of Rng', () => {

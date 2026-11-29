@@ -1,4 +1,5 @@
-import clamp from '../../../src/Math/functions/clamp';
+import {describe, expect, it} from 'vitest';
+import clamp from './clamp';
 
 describe('clamp', () => {
     it('should return the value if it is within the range of min and max', () => {

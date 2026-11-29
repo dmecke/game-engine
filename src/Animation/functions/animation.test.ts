@@ -1,6 +1,7 @@
-import {getIndex, update} from '../../../src/Animation/functions/animation';
-import {AnimationData} from '../../../src/Animation/data/AnimationData';
-import {AnimationDefinitionData} from '../../../src/Animation/data/AnimationDefinitionData';
+import {describe, expect, it} from 'vitest';
+import {getIndex, update} from './animation';
+import {AnimationData} from '../data/AnimationData';
+import {AnimationDefinitionData} from '../data/AnimationDefinitionData';
 
 const walk: AnimationDefinitionData = {name: 'walk', frames: 2, frameDuration: 5, directionMapping: 'unidirectionally'};
 

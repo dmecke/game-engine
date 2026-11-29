@@ -1,5 +1,6 @@
-import Line from '../../../src/Math/classes/Line';
-import Vector from '../../../src/Math/classes/Vector';
+import {describe, expect, it} from 'vitest';
+import Line from './Line';
+import Vector from './Vector';
 
 describe('Line', () => {
     it('returns the intersection point with another line', () => {

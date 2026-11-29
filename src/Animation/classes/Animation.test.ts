@@ -1,9 +1,10 @@
-import Animation from '../../../src/Animation/classes/Animation';
-import {AnimationData} from '../../../src/Animation/data/AnimationData';
-import {AnimationDefinitionData} from '../../../src/Animation/data/AnimationDefinitionData';
-import AnimationType from '../../../src/Animation/classes/AnimationType';
-import CompassDirection from '../../../src/Math/classes/CompassDirection';
-import Vector from '../../../src/Math/classes/Vector';
+import {describe, expect, it, vi} from 'vitest';
+import Animation from './Animation';
+import {AnimationData} from '../data/AnimationData';
+import {AnimationDefinitionData} from '../data/AnimationDefinitionData';
+import AnimationType from './AnimationType';
+import CompassDirection from '../../Math/classes/CompassDirection';
+import Vector from '../../Math/classes/Vector';
 
 const idle: AnimationDefinitionData = {name: 'idle', frames: 4, frameDuration: 10, directionMapping: 'orthogonally', loops: true};
 const attack: AnimationDefinitionData = {name: 'attack', frames: 2, frameDuration: 5, directionMapping: 'eightdirectionally', loops: true};
@@ -81,7 +82,7 @@ describe('Animation', () => {
 
         it('notifies frame changed listeners on the new type\'s frame boundaries', () => {
             const animation = new Animation(createData(idle));
-            const onFrameChanged = jest.fn();
+            const onFrameChanged = vi.fn();
 
             animation.type = new AnimationType(attack);
             animation.onFrameChanged(onFrameChanged);
@@ -110,7 +111,7 @@ describe('Animation', () => {
     describe('with a non-looping type', () => {
         it('notifies ended listeners once when the animation ends', () => {
             const animation = new Animation(createData({...attack, loops: false}));
-            const onEnded = jest.fn();
+            const onEnded = vi.fn();
             animation.onEnded(onEnded);
 
             updateTimes(animation, 9);
@@ -133,7 +134,7 @@ describe('Animation', () => {
         it('keeps timer and callbacks', () => {
             const data = createData(idle);
             const animation = new Animation(data);
-            const onFrameChanged = jest.fn();
+            const onFrameChanged = vi.fn();
             animation.onFrameChanged(onFrameChanged);
             updateTimes(animation, 3);
 

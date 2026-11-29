@@ -1,4 +1,5 @@
-import lerp from '../../../src/Math/functions/lerp';
+import {describe, expect, it} from 'vitest';
+import lerp from './lerp';
 
 describe('lerp', () => {
     it('should return the correct interpolated value between a and b', () => {

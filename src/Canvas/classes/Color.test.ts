@@ -1,4 +1,5 @@
-import Color from '../../../src/Canvas/classes/Color';
+import {describe, expect, it} from 'vitest';
+import Color from './Color';
 
 describe('Color', () => {
     it('should convert the color to a hex string', () => {

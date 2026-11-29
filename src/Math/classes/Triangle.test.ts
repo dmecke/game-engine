@@ -1,6 +1,7 @@
-import Line from '../../../src/Math/classes/Line';
-import Triangle from '../../../src/Math/classes/Triangle';
-import Vector from '../../../src/Math/classes/Vector';
+import {describe, expect, it} from 'vitest';
+import Line from './Line';
+import Triangle from './Triangle';
+import Vector from './Vector';
 
 describe('Triangle', () => {
     it('can return its vertices', () => {

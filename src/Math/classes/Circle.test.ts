@@ -1,5 +1,6 @@
-import Circle from '../../../src/Math/classes/Circle';
-import Vector from '../../../src/Math/classes/Vector';
+import {describe, expect, it} from 'vitest';
+import Circle from './Circle';
+import Vector from './Vector';
 
 describe('Circle', () => {
     it('has a diameter equal to twice its radius', () => {

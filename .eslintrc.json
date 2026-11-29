@@ -25,6 +25,9 @@
             "SwitchCase": 1
         }],
         "quotes": ["error", "single"],
+        "import/no-unresolved": ["error", {
+            "ignore": ["^vitest/"]
+        }],
         "@typescript-eslint/no-empty-function": ["error", {
             "allow": ["private-constructors"]
         }]

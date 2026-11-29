@@ -1,4 +1,5 @@
-import Vector from '../../../src/Math/classes/Vector';
+import {describe, expect, it} from 'vitest';
+import Vector from './Vector';
 
 describe('Vector', () => {
     it('should return a null vector', () => {

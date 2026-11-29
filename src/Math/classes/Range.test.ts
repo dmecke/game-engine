@@ -1,4 +1,5 @@
-import Range from '../../../src/Math/classes/Range';
+import {describe, expect, it} from 'vitest';
+import Range from './Range';
 
 describe('Range', () => {
     it('throws an error if min value is greater than max value', () => {

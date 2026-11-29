@@ -1,4 +1,5 @@
-import AudioLoader from '../../src/AssetLoader/AudioLoader';
+import {describe, expect, it} from 'vitest';
+import AudioLoader from './AudioLoader';
 
 describe('AudioLoader', () => {
     it('should resolve when all audio files are loaded', async () => {

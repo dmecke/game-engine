@@ -1,4 +1,5 @@
-import Fps from '../../src/Debug/Fps';
+import {describe, expect, it} from 'vitest';
+import Fps from './Fps';
 
 describe('Fps', () => {
     it('should initialize with zero frames', () => {
