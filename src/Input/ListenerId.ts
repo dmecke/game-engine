@@ -1,5 +1,5 @@
-import { nanoid } from 'nanoid';
+let lastId = 0;
 
 export default class ListenerId {
-    readonly id = nanoid();
+    readonly id = String(++lastId);
 }
