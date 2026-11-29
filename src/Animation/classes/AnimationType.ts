@@ -1,6 +1,7 @@
 import {AnimationDefinitionData} from '../data/AnimationDefinitionData';
 import CompassDirection from '../../Math/classes/CompassDirection';
 import {directionMapping} from '../functions/animationType';
+import {loops} from '../functions/animationDefinition';
 
 export default class AnimationType {
     constructor(
@@ -21,7 +22,7 @@ export default class AnimationType {
     }
 
     get loops(): boolean {
-        return this.definition?.loops ?? true;
+        return loops(this.definition);
     }
 
     directionMapping(direction: CompassDirection): number {

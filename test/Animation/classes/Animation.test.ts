@@ -8,14 +8,20 @@ import Vector from '../../../src/Math/classes/Vector';
 const idle: AnimationDefinitionData = {name: 'idle', frames: 4, frameDuration: 10, directionMapping: 'orthogonally', loops: true};
 const attack: AnimationDefinitionData = {name: 'attack', frames: 2, frameDuration: 5, directionMapping: 'eightdirectionally', loops: true};
 
+const attackWithoutLoops: AnimationDefinitionData = {name: 'attack', frames: 2, frameDuration: 5, directionMapping: 'eightdirectionally'};
+
 function createData(definition: AnimationDefinitionData): AnimationData {
     return {timer: 0, definition, ended: false};
 }
 
-function updateTimes(animation: Animation, times: number): void {
+function updateTimes(animation: Animation, times: number): number[] {
+    const indices: number[] = [];
     for (let i = 0; i < times; i++) {
         animation.update();
+        indices.push(animation.index);
     }
+
+    return indices;
 }
 
 describe('Animation', () => {
@@ -62,6 +68,17 @@ describe('Animation', () => {
             expect(animation.index).toBe(1);
         });
 
+        it('keeps cycling after switching from a non-looping to a looping type', () => {
+            const data = createData({...attack, name: 'die', loops: false});
+            const animation = new Animation(data);
+
+            animation.type = new AnimationType(attackWithoutLoops);
+            const indices = updateTimes(animation, 30);
+
+            expect(indices.slice(20)).toEqual([0, 0, 0, 0, 1, 1, 1, 1, 1, 0]);
+            expect(data.ended).toBe(false);
+        });
+
         it('notifies frame changed listeners on the new type\'s frame boundaries', () => {
             const animation = new Animation(createData(idle));
             const onFrameChanged = jest.fn();
@@ -71,6 +88,22 @@ describe('Animation', () => {
             updateTimes(animation, 10);
 
             expect(onFrameChanged.mock.calls).toEqual([[1], [0]]);
+        });
+    });
+
+    describe.each([
+        ['without loops set', attackWithoutLoops],
+        ['with loops enabled', attack],
+    ])('with a type %s', (_, definition) => {
+        it('keeps cycling without ending', () => {
+            const data = createData(definition);
+            const animation = new Animation(data);
+
+            const indices = updateTimes(animation, 30);
+
+            expect(indices.slice(20)).toEqual([0, 0, 0, 0, 1, 1, 1, 1, 1, 0]);
+            expect(data.ended).toBe(false);
+            expect(animation.type.loops).toBe(true);
         });
     });
 
