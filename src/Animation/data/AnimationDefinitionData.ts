@@ -1,4 +1,11 @@
-export type DirectionMappingData = 'diagonally' | 'eightdirectionally' | 'orthogonally' | 'unidirectionally';
+export const directionMappings = [
+    'diagonally',
+    'eightdirectionally',
+    'orthogonally',
+    'unidirectionally',
+] as const;
+
+export type DirectionMappingData = typeof directionMappings[number];
 
 export interface AnimationDefinitionData {
     name: string;

@@ -1,7 +1,7 @@
 import type { AnimationData } from '../data/AnimationData';
 import type { AnimationDefinitionData } from '../data/AnimationDefinitionData';
 import { describe, expect, it } from 'vitest';
-import { getIndex, update } from './animation';
+import { animationData, getIndex, update } from './animation';
 
 const walk: AnimationDefinitionData = {
     name: 'walk',
@@ -9,10 +9,6 @@ const walk: AnimationDefinitionData = {
     frameDuration: 5,
     directionMapping: 'unidirectionally',
 };
-
-function createData(definition: AnimationDefinitionData): AnimationData {
-    return { timer: 0, definition, ended: false };
-}
 
 function updateTimes(animation: AnimationData, times: number): number[] {
     const indices: number[] = [];
@@ -31,26 +27,39 @@ const thirtyLoopingIndices = [0, 0, 0, 0, 1, 1, 1, 1, 1, 0].concat(
 
 describe('update', () => {
     it('keeps cycling when the definition does not set loops', () => {
-        const animation = createData(walk);
+        const animation = animationData(walk);
 
         expect(updateTimes(animation, 30)).toEqual(thirtyLoopingIndices);
         expect(animation.ended).toBe(false);
     });
 
     it('keeps cycling when the definition loops', () => {
-        const animation = createData({ ...walk, loops: true });
+        const animation = animationData({ ...walk, loops: true });
 
         expect(updateTimes(animation, 30)).toEqual(thirtyLoopingIndices);
         expect(animation.ended).toBe(false);
     });
 
     it('stops on the last frame when the definition does not loop', () => {
-        const animation = createData({ ...walk, loops: false });
+        const animation = animationData({ ...walk, loops: false });
 
         const indices = updateTimes(animation, 30);
 
         expect(indices.slice(0, 10)).toEqual([0, 0, 0, 0, 1, 1, 1, 1, 1, 1]);
         expect(indices.slice(10)).toEqual(Array.from({ length: 20 }).fill(1));
         expect(animation.ended).toBe(true);
+    });
+});
+
+describe('animationData', () => {
+    it('starts a fresh animation state for the given definition', () => {
+        const data = animationData(walk);
+
+        expect(data).toEqual({ timer: 0, ended: false, definition: walk });
+        expect(data.definition).toBe(walk);
+    });
+
+    it('returns a new state on every call', () => {
+        expect(animationData(walk)).not.toBe(animationData(walk));
     });
 });

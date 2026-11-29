@@ -1,8 +1,8 @@
-import type { AnimationData } from '../data/AnimationData';
 import type { AnimationDefinitionData } from '../data/AnimationDefinitionData';
 import { describe, expect, it, vi } from 'vitest';
 import CompassDirection from '../../Math/classes/CompassDirection';
 import Vector from '../../Math/classes/Vector';
+import { animationData } from '../functions/animation';
 import Animation from './Animation';
 import AnimationType from './AnimationType';
 
@@ -28,10 +28,6 @@ const attackWithoutLoops: AnimationDefinitionData = {
     directionMapping: 'eightdirectionally',
 };
 
-function createData(definition: AnimationDefinitionData): AnimationData {
-    return { timer: 0, definition, ended: false };
-}
-
 function updateTimes(animation: Animation, times: number): number[] {
     const indices: number[] = [];
     for (let i = 0; i < times; i++) {
@@ -45,7 +41,7 @@ function updateTimes(animation: Animation, times: number): number[] {
 describe('animation', () => {
     describe('after switching the type', () => {
         it('advances frames with the new type\'s timing', () => {
-            const animation = new Animation(createData(idle));
+            const animation = new Animation(animationData(idle));
 
             animation.type = new AnimationType(attack);
             updateTimes(animation, 5);
@@ -54,7 +50,7 @@ describe('animation', () => {
         });
 
         it('stores the new definition in the caller\'s animation data', () => {
-            const data = createData(idle);
+            const data = animationData(idle);
             const animation = new Animation(data);
 
             animation.type = new AnimationType(attack);
@@ -64,7 +60,7 @@ describe('animation', () => {
         });
 
         it('uses the new type\'s direction mapping for the offset', () => {
-            const animation = new Animation(createData(idle));
+            const animation = new Animation(animationData(idle));
 
             animation.type = new AnimationType(attack);
 
@@ -72,7 +68,7 @@ describe('animation', () => {
         });
 
         it('ends a non-looping type after the new type\'s duration', () => {
-            const data = createData(idle);
+            const data = animationData(idle);
             const animation = new Animation(data);
 
             animation.type = new AnimationType({ ...attack, name: 'die', loops: false });
@@ -87,7 +83,7 @@ describe('animation', () => {
         });
 
         it('keeps cycling after switching from a non-looping to a looping type', () => {
-            const data = createData({ ...attack, name: 'die', loops: false });
+            const data = animationData({ ...attack, name: 'die', loops: false });
             const animation = new Animation(data);
 
             animation.type = new AnimationType(attackWithoutLoops);
@@ -98,7 +94,7 @@ describe('animation', () => {
         });
 
         it('notifies frame changed listeners on the new type\'s frame boundaries', () => {
-            const animation = new Animation(createData(idle));
+            const animation = new Animation(animationData(idle));
             const onFrameChanged = vi.fn();
 
             animation.type = new AnimationType(attack);
@@ -117,7 +113,7 @@ describe('animation', () => {
         ['with loops enabled', attack],
     ])('with a type %s', (_, definition) => {
         it('keeps cycling without ending', () => {
-            const data = createData(definition);
+            const data = animationData(definition);
             const animation = new Animation(data);
 
             const indices = updateTimes(animation, 30);
@@ -130,7 +126,7 @@ describe('animation', () => {
 
     describe('with a non-looping type', () => {
         it('notifies ended listeners once when the animation ends', () => {
-            const animation = new Animation(createData({ ...attack, loops: false }));
+            const animation = new Animation(animationData({ ...attack, loops: false }));
             const onEnded = vi.fn();
             animation.onEnded(onEnded);
 
@@ -145,14 +141,14 @@ describe('animation', () => {
     });
 
     it('returns the same type instance until the type changes', () => {
-        const animation = new Animation(createData(idle));
+        const animation = new Animation(animationData(idle));
 
         expect(animation.type).toBe(animation.type);
     });
 
     describe('when setting a type with the same name', () => {
         it('keeps timer and callbacks', () => {
-            const data = createData(idle);
+            const data = animationData(idle);
             const animation = new Animation(data);
             const onFrameChanged = vi.fn();
             animation.onFrameChanged(onFrameChanged);
