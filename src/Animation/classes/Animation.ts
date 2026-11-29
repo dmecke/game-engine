@@ -55,7 +55,24 @@ export default class Animation {
         this.endedCallbacks.push(callback);
     }
 
+    get paused(): boolean {
+        return this.data.paused ?? false;
+    }
+
+    pause(): void {
+        this.data.paused = true;
+    }
+
+    resume(): void {
+        this.data.paused = false;
+    }
+
     update(speed = 1): void {
+        // The timer stays on the frame boundary while paused, so the callback checks below would fire on every tick.
+        if (this.paused) {
+            return;
+        }
+
         const wasEnded = this.ended;
         this.data = update(this.data, speed);
 
@@ -98,5 +115,6 @@ export default class Animation {
         this.frameChangedToCallbacks = new Map();
         this.endedCallbacks = [];
         this.ended = false;
+        this.resume();
     }
 }

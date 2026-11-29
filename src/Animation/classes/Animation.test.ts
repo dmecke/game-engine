@@ -93,6 +93,17 @@ describe('animation', () => {
             expect(data.ended).toBe(false);
         });
 
+        it('is no longer paused', () => {
+            const animation = new Animation(animationData(idle));
+            animation.pause();
+
+            animation.type = new AnimationType(attack);
+            updateTimes(animation, 5);
+
+            expect(animation.paused).toBe(false);
+            expect(animation.index).toBe(1);
+        });
+
         it('notifies frame changed listeners on the new type\'s frame boundaries', () => {
             const animation = new Animation(animationData(idle));
             const onFrameChanged = vi.fn();
@@ -137,6 +148,71 @@ describe('animation', () => {
             updateTimes(animation, 21);
 
             expect(onEnded).toHaveBeenCalledTimes(1);
+        });
+    });
+
+    describe('while paused', () => {
+        it('holds the frame and notifies no listeners', () => {
+            const animation = new Animation(animationData({ ...attack, loops: false }));
+            const onFrameChanged = vi.fn();
+            const onFrameChangedTo = vi.fn();
+            const onEnded = vi.fn();
+            updateTimes(animation, 3);
+            animation.onFrameChanged(onFrameChanged);
+            animation.onFrameChangedTo(1, onFrameChangedTo);
+            animation.onEnded(onEnded);
+
+            animation.pause();
+            const indices = updateTimes(animation, 30);
+
+            expect(animation.paused).toBe(true);
+            expect(indices).toEqual(Array.from({ length: 30 }).fill(0));
+            expect(onFrameChanged).not.toHaveBeenCalled();
+            expect(onFrameChangedTo).not.toHaveBeenCalled();
+            expect(onEnded).not.toHaveBeenCalled();
+        });
+
+        it('holds the frame it was paused on from a frame changed callback', () => {
+            const animation = new Animation(animationData(idle));
+            const onFrameChangedTo = vi.fn(() => animation.pause());
+            animation.onFrameChangedTo(2, onFrameChangedTo);
+
+            const indices = updateTimes(animation, 50);
+
+            expect(indices.slice(20)).toEqual(Array.from({ length: 30 }).fill(2));
+            expect(onFrameChangedTo).toHaveBeenCalledTimes(1);
+        });
+
+        it('continues from the held frame after resuming', () => {
+            const animation = new Animation(animationData(idle));
+            animation.onFrameChangedTo(2, () => animation.pause());
+            const onFrameChanged = vi.fn();
+            animation.onFrameChanged(onFrameChanged);
+            updateTimes(animation, 30);
+            onFrameChanged.mockClear();
+
+            animation.resume();
+            const indices = updateTimes(animation, 10);
+
+            expect(animation.paused).toBe(false);
+            expect(indices).toEqual([2, 2, 2, 2, 2, 2, 2, 2, 2, 3]);
+            expect(onFrameChanged.mock.calls).toEqual([
+                [3],
+            ]);
+        });
+
+        it('treats repeated pause and resume calls like single ones', () => {
+            const animation = new Animation(animationData(idle));
+
+            animation.pause();
+            animation.pause();
+            updateTimes(animation, 5);
+            animation.resume();
+            animation.resume();
+            updateTimes(animation, 10);
+
+            expect(animation.paused).toBe(false);
+            expect(animation.index).toBe(1);
         });
     });
 

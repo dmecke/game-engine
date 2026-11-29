@@ -22,7 +22,7 @@ export function getIndex(animation: AnimationData) {
 }
 
 export function update(animation: AnimationData, speed = 1): AnimationData {
-    if (animation.ended) {
+    if (animation.ended || animation.paused) {
         return animation;
     }
 

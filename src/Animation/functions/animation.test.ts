@@ -49,6 +49,28 @@ describe('update', () => {
         expect(indices.slice(10)).toEqual(Array.from({ length: 20 }).fill(1));
         expect(animation.ended).toBe(true);
     });
+
+    it('leaves timer and ended unchanged while paused', () => {
+        const animation = {
+            ...animationData(walk),
+            timer: 5,
+            paused: true,
+        };
+
+        updateTimes(animation, 30);
+
+        expect(animation.timer).toBe(5);
+        expect(animation.ended).toBe(false);
+    });
+
+    it('keeps cycling when paused is false', () => {
+        const animation = {
+            ...animationData(walk),
+            paused: false,
+        };
+
+        expect(updateTimes(animation, 30)).toEqual(thirtyLoopingIndices);
+    });
 });
 
 describe('animationData', () => {
