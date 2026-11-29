@@ -1,14 +1,27 @@
 {
     "name": "@dmecke/game-engine",
     "version": "1.12.3",
+    "packageManager": "pnpm@10.34.9",
     "description": "A TypeScript game engine",
     "author": "Daniel Mecke",
     "license": "MIT",
+    "homepage": "https://github.com/dmecke/game-engine#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/dmecke/game-engine.git"
+    },
+    "bugs": {
+        "url": "https://github.com/dmecke/game-engine/issues"
+    },
     "main": "lib/index.js",
     "types": "lib/index.d.js",
+    "files": [
+        "lib/**/*"
+    ],
     "scripts": {
         "build": "tsc -p tsconfig.build.json",
-        "lint": "eslint {src/**/*,*}.ts",
+        "lint": "eslint",
+        "lint:fix": "eslint --fix",
         "typecheck": "tsc --noEmit",
         "test": "vitest run",
         "prepare": "pnpm build",
@@ -17,17 +30,6 @@
         "version": "git add -A src",
         "postversion": "git push && git push --tags"
     },
-    "files": [
-        "lib/**/*"
-    ],
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/dmecke/game-engine.git"
-    },
-    "homepage": "https://github.com/dmecke/game-engine#readme",
-    "bugs": {
-        "url": "https://github.com/dmecke/game-engine/issues"
-    },
     "dependencies": {
         "howler": "^2.2.3",
         "nanoid": "^3.3.7",
@@ -35,18 +37,18 @@
         "seedrandom": "^3.0.5"
     },
     "devDependencies": {
+        "@antfu/eslint-config": "^10.0.0",
         "@types/howler": "^2.2.7",
         "@types/node": "^22",
         "@types/pathfinding": "^0.0.6",
         "@types/seedrandom": "^3.0.8",
-        "@typescript-eslint/eslint-plugin": "^5.46.1",
-        "@typescript-eslint/parser": "^5.46.1",
-        "eslint": "^8.29.0",
-        "eslint-plugin-import": "^2.26.0",
+        "browserslist-config-baseline": "^0.5.0",
+        "eslint": "^10.16.0",
+        "eslint-plugin-compat": "^7.0.2",
+        "jiti": "^2.7.0",
         "jsdom": "^27",
         "typescript": "^5.9.3",
         "vite": "^8.4.0",
         "vitest": "^5.1.2"
-    },
-    "packageManager": "pnpm@10.34.9"
+    }
 }

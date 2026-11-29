@@ -1,6 +1,6 @@
-import Composite from '../Composite';
+import type Tick from '../../Tick';
 import Status from '../../Status';
-import Tick from '../../Tick';
+import Composite from '../Composite';
 
 export default class Sequence<T> extends Composite<T> {
     private runningChild = 0;

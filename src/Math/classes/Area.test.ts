@@ -1,9 +1,9 @@
-import {describe, expect, it} from 'vitest';
+import { describe, expect, it } from 'vitest';
 import Area from './Area';
 import Line from './Line';
 import Vector from './Vector';
 
-describe('Area', () => {
+describe('area', () => {
     it('should create an Area object with the given position and size', () => {
         const position = new Vector(1, 2);
         const size = new Vector(3, 4);
@@ -106,8 +106,14 @@ describe('Area', () => {
 
     it('should return true if the area contains at least one of the positions', () => {
         const area = new Area(new Vector(0, 0), new Vector(10, 10));
-        const positionsWithAtLeastOneInArea = [new Vector(5, 5), new Vector(11, 11)];
-        const positionsWithNoneInArea = [new Vector(11, 11), new Vector(12, 12)];
+        const positionsWithAtLeastOneInArea = [
+            new Vector(5, 5),
+            new Vector(11, 11),
+        ];
+        const positionsWithNoneInArea = [
+            new Vector(11, 11),
+            new Vector(12, 12),
+        ];
 
         expect(area.containsOneOf(positionsWithAtLeastOneInArea)).toBe(true);
         expect(area.containsOneOf(positionsWithNoneInArea)).toBe(false);

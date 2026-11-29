@@ -1,8 +1,8 @@
-import {add, area, around, bottom, bottomLeft, bottomRight, center, contains, containsOneOf, divide, expand, floor, intersection, left, lines, overlaps, right, shrink, subtract, toString, top, topLeft, topRight, vertices} from '../functions/area';
-import {AreaData} from '../data/AreaData';
+import type { AreaData } from '../data/AreaData';
+import type { VectorData } from '../data/VectorData';
+import { add, area, around, bottom, bottomLeft, bottomRight, center, contains, containsOneOf, divide, expand, floor, intersection, left, lines, overlaps, right, shrink, subtract, top, topLeft, topRight, toString, vertices } from '../functions/area';
 import Line from './Line';
 import Vector from './Vector';
-import {VectorData} from '../data/VectorData';
 
 export default class Area {
     constructor(

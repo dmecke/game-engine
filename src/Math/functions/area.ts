@@ -1,8 +1,8 @@
-import {add as addVector, divide as divideVector, floor as floorVector, multiply, subtract as subtractVector, toString as toStringVector, vec} from './vector';
-import {AreaData} from '../data/AreaData';
-import {LineData} from '../data/LineData';
-import {VectorData} from '../data/VectorData';
-import {line} from './line';
+import type { AreaData } from '../data/AreaData';
+import type { LineData } from '../data/LineData';
+import type { VectorData } from '../data/VectorData';
+import { line } from './line';
+import { add as addVector, divide as divideVector, floor as floorVector, multiply, subtract as subtractVector, toString as toStringVector, vec } from './vector';
 
 export function rect(position: VectorData, size: VectorData): AreaData {
     return {

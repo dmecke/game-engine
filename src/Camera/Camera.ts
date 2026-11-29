@@ -1,13 +1,13 @@
-import {add, divide, floor, multiply, vec} from '../Math/functions/vector';
+import type { AreaData } from '../Math/data/AreaData';
+import type { VectorData } from '../Math/data/VectorData';
 import Area from '../Math/classes/Area';
-import {AreaData} from '../Math/data/AreaData';
-import ScreenShake from './ScreenShake';
-import {VectorData} from '../Math/data/VectorData';
-import {center} from '../Math/functions/area';
+import { center } from '../Math/functions/area';
 import clamp from '../Math/functions/clamp';
+import { add, divide, floor, multiply, vec } from '../Math/functions/vector';
+import ScreenShake from './ScreenShake';
 
 export default class Camera {
-    target: { position: VectorData, id?: string }|null = null;
+    target: { position: VectorData; id?: string } | null = null;
     position = vec();
     screenShake = new ScreenShake(vec(), 0);
 
@@ -17,7 +17,7 @@ export default class Camera {
         private readonly unit = 1, // the camera will snap to a multiple of this value
     ) {
     }
-    
+
     update(): void {
         if (this.target === null) {
             return;

@@ -1,18 +1,35 @@
-import {describe, expect, it, vi} from 'vitest';
-import Animation from './Animation';
-import {AnimationData} from '../data/AnimationData';
-import {AnimationDefinitionData} from '../data/AnimationDefinitionData';
-import AnimationType from './AnimationType';
+import type { AnimationData } from '../data/AnimationData';
+import type { AnimationDefinitionData } from '../data/AnimationDefinitionData';
+import { describe, expect, it, vi } from 'vitest';
 import CompassDirection from '../../Math/classes/CompassDirection';
 import Vector from '../../Math/classes/Vector';
+import Animation from './Animation';
+import AnimationType from './AnimationType';
 
-const idle: AnimationDefinitionData = {name: 'idle', frames: 4, frameDuration: 10, directionMapping: 'orthogonally', loops: true};
-const attack: AnimationDefinitionData = {name: 'attack', frames: 2, frameDuration: 5, directionMapping: 'eightdirectionally', loops: true};
+const idle: AnimationDefinitionData = {
+    name: 'idle',
+    frames: 4,
+    frameDuration: 10,
+    directionMapping: 'orthogonally',
+    loops: true,
+};
+const attack: AnimationDefinitionData = {
+    name: 'attack',
+    frames: 2,
+    frameDuration: 5,
+    directionMapping: 'eightdirectionally',
+    loops: true,
+};
 
-const attackWithoutLoops: AnimationDefinitionData = {name: 'attack', frames: 2, frameDuration: 5, directionMapping: 'eightdirectionally'};
+const attackWithoutLoops: AnimationDefinitionData = {
+    name: 'attack',
+    frames: 2,
+    frameDuration: 5,
+    directionMapping: 'eightdirectionally',
+};
 
 function createData(definition: AnimationDefinitionData): AnimationData {
-    return {timer: 0, definition, ended: false};
+    return { timer: 0, definition, ended: false };
 }
 
 function updateTimes(animation: Animation, times: number): number[] {
@@ -25,7 +42,7 @@ function updateTimes(animation: Animation, times: number): number[] {
     return indices;
 }
 
-describe('Animation', () => {
+describe('animation', () => {
     describe('after switching the type', () => {
         it('advances frames with the new type\'s timing', () => {
             const animation = new Animation(createData(idle));
@@ -58,7 +75,7 @@ describe('Animation', () => {
             const data = createData(idle);
             const animation = new Animation(data);
 
-            animation.type = new AnimationType({...attack, name: 'die', loops: false});
+            animation.type = new AnimationType({ ...attack, name: 'die', loops: false });
             updateTimes(animation, 9);
 
             expect(data.ended).toBe(false);
@@ -70,7 +87,7 @@ describe('Animation', () => {
         });
 
         it('keeps cycling after switching from a non-looping to a looping type', () => {
-            const data = createData({...attack, name: 'die', loops: false});
+            const data = createData({ ...attack, name: 'die', loops: false });
             const animation = new Animation(data);
 
             animation.type = new AnimationType(attackWithoutLoops);
@@ -88,7 +105,10 @@ describe('Animation', () => {
             animation.onFrameChanged(onFrameChanged);
             updateTimes(animation, 10);
 
-            expect(onFrameChanged.mock.calls).toEqual([[1], [0]]);
+            expect(onFrameChanged.mock.calls).toEqual([
+                [1],
+                [0],
+            ]);
         });
     });
 
@@ -110,7 +130,7 @@ describe('Animation', () => {
 
     describe('with a non-looping type', () => {
         it('notifies ended listeners once when the animation ends', () => {
-            const animation = new Animation(createData({...attack, loops: false}));
+            const animation = new Animation(createData({ ...attack, loops: false }));
             const onEnded = vi.fn();
             animation.onEnded(onEnded);
 
@@ -138,7 +158,7 @@ describe('Animation', () => {
             animation.onFrameChanged(onFrameChanged);
             updateTimes(animation, 3);
 
-            animation.type = new AnimationType({...idle});
+            animation.type = new AnimationType({ ...idle });
             updateTimes(animation, 7);
 
             expect(data.timer).toBe(10);

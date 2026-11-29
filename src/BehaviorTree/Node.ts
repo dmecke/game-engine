@@ -1,5 +1,5 @@
+import type Tick from './Tick';
 import Status from './Status';
-import Tick from './Tick';
 
 export default abstract class Node<T> {
     abstract description: string;

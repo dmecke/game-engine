@@ -1,6 +1,6 @@
-import Decorator from '../Decorator';
+import type Tick from '../../Tick';
 import Status from '../../Status';
-import Tick from '../../Tick';
+import Decorator from '../Decorator';
 
 export default class Repeater<T> extends Decorator<T> {
     description = 'I do following thing until it fails.';

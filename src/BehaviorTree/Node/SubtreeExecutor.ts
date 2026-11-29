@@ -1,7 +1,7 @@
+import type Status from '../Status';
+import type Tick from '../Tick';
+import type Tree from '../Tree';
 import Node from '../Node';
-import Status from '../Status';
-import Tick from '../Tick';
-import Tree from '../Tree';
 
 export default class SubtreeExecutor<T> extends Node<T> {
     isLeaf = false;

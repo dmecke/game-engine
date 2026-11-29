@@ -1,14 +1,14 @@
+import SoundEffect from '../Audio/classes/SoundEffect';
 import Range from '../Math/classes/Range';
 import Rng from '../Rng/classes/Rng';
-import SoundEffect from '../Audio/classes/SoundEffect';
 
 export default class Typist {
     private speed = 0.5;
     private pitch = new Range(0.9, 1.1);
     private overlap = 50;
     private _position = 0;
-    private _sound: string|null = null;
-    private lastSound: number|null = null;
+    private _sound: string | null = null;
+    private lastSound: number | null = null;
 
     constructor(
         private readonly text: string,

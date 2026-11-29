@@ -1,8 +1,8 @@
-import {getIndex, getOffset, update} from '../functions/animation';
-import {AnimationData} from '../data/AnimationData';
-import AnimationType from './AnimationType';
-import CompassDirection from '../../Math/classes/CompassDirection';
+import type CompassDirection from '../../Math/classes/CompassDirection';
+import type { AnimationData } from '../data/AnimationData';
 import Vector from '../../Math/classes/Vector';
+import { getIndex, getOffset, update } from '../functions/animation';
+import AnimationType from './AnimationType';
 
 export default class Animation {
     private cachedType?: AnimationType;
@@ -32,7 +32,7 @@ export default class Animation {
     }
 
     getOffset(direction: CompassDirection): Vector {
-        const {x, y} = getOffset(this.data, direction.toString());
+        const { x, y } = getOffset(this.data, direction.toString());
 
         return new Vector(x, y);
     }

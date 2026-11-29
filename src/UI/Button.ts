@@ -1,10 +1,10 @@
-import {contains, rect} from '../Math/functions/area';
+import type Mouse from '../Input/Mouse';
+import type PressedState from '../Input/PressedState';
+import type { VectorData } from '../Math/data/VectorData';
 import CanvasSprite from '../Canvas/classes/CanvasSprite';
-import Mouse from '../Input/Mouse';
-import PressedState from '../Input/PressedState';
 import Vector from '../Math/classes/Vector';
-import {VectorData} from '../Math/data/VectorData';
-import {subtractX} from '../Math/functions/vector';
+import { contains, rect } from '../Math/functions/area';
+import { subtractX } from '../Math/functions/vector';
 
 export default abstract class Button {
     selected = false;
@@ -42,7 +42,9 @@ export default abstract class Button {
             return new Vector(x, 0);
         }
 
-        return this.mouseState.permanent ? new Vector(x, this.size.y * 2) : new Vector(x, this.size.y);
+        return this.mouseState.permanent
+            ? new Vector(x, this.size.y * 2)
+            : new Vector(x, this.size.y);
     }
 
     private get isClicked(): boolean {

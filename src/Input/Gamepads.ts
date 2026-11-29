@@ -1,13 +1,13 @@
-import Gamepad from './Gamepad';
-import Rumble from './Rumble';
+import type Rumble from './Rumble';
 import Vector from '../Math/classes/Vector';
+import Gamepad from './Gamepad';
 
 export default class Gamepads {
     private gamepads = new Map<number, Gamepad>();
 
-    private pressedListeners: { code: string, callback: () => void }[] = [];
-    private downListeners: { code: string, callback: () => void }[] = [];
-    private releasedListeners: { code: string, callback: () => void }[] = [];
+    private pressedListeners: { code: string; callback: () => void }[] = [];
+    private downListeners: { code: string; callback: () => void }[] = [];
+    private releasedListeners: { code: string; callback: () => void }[] = [];
 
     private anyPressedCallbacks: ((code: string) => void)[] = [];
     private anyDownCallbacks: ((code: string) => void)[] = [];
@@ -34,22 +34,22 @@ export default class Gamepads {
     }
 
     onPressedOneOf(codes: string[], callback: () => void): void {
-        codes.forEach(code => {
-            this.pressedListeners.push({code, callback});
+        codes.forEach((code) => {
+            this.pressedListeners.push({ code, callback });
             this.gamepads.forEach(gamepad => gamepad.onPressed(code, callback));
         });
     }
 
     onDownOneOf(codes: string[], callback: () => void): void {
-        codes.forEach(code => {
-            this.downListeners.push({code, callback});
+        codes.forEach((code) => {
+            this.downListeners.push({ code, callback });
             this.gamepads.forEach(gamepad => gamepad.onDown(code, callback));
         });
     }
 
     onReleasedOneOf(codes: string[], callback: () => void): void {
-        codes.forEach(code => {
-            this.releasedListeners.push({code, callback});
+        codes.forEach((code) => {
+            this.releasedListeners.push({ code, callback });
             this.gamepads.forEach(gamepad => gamepad.onReleased(code, callback));
         });
     }

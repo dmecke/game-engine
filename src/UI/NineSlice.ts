@@ -1,7 +1,7 @@
-import {bottom, right} from '../Math/functions/area';
-import {AreaData} from '../Math/data/AreaData';
-import NineSliceMargin from './NineSliceMargin';
+import type { AreaData } from '../Math/data/AreaData';
+import type NineSliceMargin from './NineSliceMargin';
 import Vector from '../Math/classes/Vector';
+import { bottom, right } from '../Math/functions/area';
 
 export default class NineSlice {
     constructor(

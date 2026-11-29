@@ -1,5 +1,5 @@
-import {Howl} from 'howler';
-import {VectorData} from '../../Math/data/VectorData';
+import type { VectorData } from '../../Math/data/VectorData';
+import { Howl } from 'howler';
 
 export default class SoundEffect {
     private readonly soundEffect: Howl;
@@ -40,7 +40,7 @@ export default class SoundEffect {
 
     stop(): this {
         this.soundEffect.stop();
-        this.soundEffect.pos()
+        this.soundEffect.pos();
 
         return this;
     }

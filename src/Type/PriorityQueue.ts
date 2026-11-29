@@ -6,7 +6,7 @@ const left = (i: number) => (i << 1) + 1;
 const right = (i: number) => (i + 1) << 1;
 
 export default class PriorityQueue<T> {
-    private heap: { element: T, priority: number }[] = [];
+    private heap: { element: T; priority: number }[] = [];
 
     private constructor(
         private readonly comparator: (a: number, b: number) => boolean,
@@ -26,7 +26,7 @@ export default class PriorityQueue<T> {
         this.siftUp();
     }
 
-    dequeue(): T|null {
+    dequeue(): T | null {
         if (this.size() === 0) {
             return null;
         }
@@ -50,7 +50,7 @@ export default class PriorityQueue<T> {
         this.heap = [];
     }
 
-    private peek(): { element: T, priority: number } {
+    private peek(): { element: T; priority: number } {
         return this.heap[top];
     }
 
@@ -69,10 +69,12 @@ export default class PriorityQueue<T> {
     private siftDown(): void {
         let node = top;
         while (
-            (left(node) < this.size() && this.greater(left(node), node)) ||
-            (right(node) < this.size() && this.greater(right(node), node))
+            (left(node) < this.size() && this.greater(left(node), node))
+            || (right(node) < this.size() && this.greater(right(node), node))
         ) {
-            const maxChild = (right(node) < this.size() && this.greater(right(node), left(node))) ? right(node) : left(node);
+            const maxChild = (right(node) < this.size() && this.greater(right(node), left(node)))
+                ? right(node)
+                : left(node);
             this.swap(node, maxChild);
             node = maxChild;
         }

@@ -1,4 +1,4 @@
-import {Howl} from 'howler';
+import { Howl } from 'howler';
 import Progress from './Progress';
 
 export default class AudioLoader {
@@ -12,7 +12,7 @@ export default class AudioLoader {
     static loadFiles(files: string[]): Promise<void> {
         AudioLoader.instance.progress = new Progress(files.length);
 
-        return new Promise(resolve => {
+        return new Promise((resolve) => {
             if (files.length === 0) {
                 resolve();
             }
@@ -26,7 +26,7 @@ export default class AudioLoader {
                         if (AudioLoader.instance.progress.isDone()) {
                             resolve();
                         }
-                    }
+                    },
                 });
                 AudioLoader.instance.files.set(file, howl);
             }
@@ -46,7 +46,7 @@ export default class AudioLoader {
         return howl;
     }
 
-    getFileOrNull(file: string): Howl|null {
+    getFileOrNull(file: string): Howl | null {
         const howl = this.files.get(file);
         if (!howl) {
             return null;

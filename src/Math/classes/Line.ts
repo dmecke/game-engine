@@ -1,7 +1,7 @@
-import {LineData} from '../data/LineData';
+import type { LineData } from '../data/LineData';
+import type { VectorData } from '../data/VectorData';
+import { getIntersection } from '../functions/line';
 import Vector from './Vector';
-import {VectorData} from '../data/VectorData';
-import {getIntersection} from '../functions/line';
 
 export default class Line {
     constructor(

@@ -1,7 +1,7 @@
-import {describe, expect, it} from 'vitest';
+import { describe, expect, it } from 'vitest';
 import Color from './Color';
 
-describe('Color', () => {
+describe('color', () => {
     it('should convert the color to a hex string', () => {
         const color = Color.fromInts(255, 0, 0);
 

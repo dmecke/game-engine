@@ -1,6 +1,6 @@
-import Decorator from '../Decorator';
+import type Tick from '../../Tick';
 import Status from '../../Status';
-import Tick from '../../Tick';
+import Decorator from '../Decorator';
 
 export default class Inverter<T> extends Decorator<T> {
     description = 'I try to fail at the following thing.';

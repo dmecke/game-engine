@@ -1,13 +1,13 @@
-import {length, multiply, normalize, toString} from './vector';
-import {CardinalDirectionData} from '../data/CardinalDirectionData';
-import {VectorData} from '../data/VectorData';
+import type { CardinalDirectionData } from '../data/CardinalDirectionData';
+import type { VectorData } from '../data/VectorData';
+import { length, multiply, normalize, toString } from './vector';
 
 export function fromVector(vector: VectorData): CardinalDirectionData {
     if (length(vector) === 0) {
         return '-';
     }
 
-    const {x, y} = normalize(vector);
+    const { x, y } = normalize(vector);
 
     if (y === 0) {
         if (x > 0) {

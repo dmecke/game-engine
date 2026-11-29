@@ -1,4 +1,4 @@
-import Glyph from './Glyph';
+import type Glyph from './Glyph';
 
 export default interface FontFace {
     readonly name: string;

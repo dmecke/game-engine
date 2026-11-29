@@ -1,7 +1,7 @@
-import {add, addX, addY, angleTo, ceil, circleAround, clamp, cross, directionTo, distanceSquaredTo, distanceTo, divide, equals, floor, fromDirection, isNull, length, lerpTo, multiply, multiplyX, multiplyY, normalize, perpendicular, round, squareAround, subtract, subtractX, subtractY, toString} from '../functions/vector';
+import type { VectorData } from '../data/VectorData';
+import { add, addX, addY, angleTo, ceil, circleAround, clamp, cross, directionTo, distanceSquaredTo, distanceTo, divide, equals, floor, fromDirection, isNull, length, lerpTo, multiply, multiplyX, multiplyY, normalize, perpendicular, round, squareAround, subtract, subtractX, subtractY, toString } from '../functions/vector';
 import Area from './Area';
 import Circle from './Circle';
-import {VectorData} from '../data/VectorData';
 
 export default class Vector {
     constructor(
@@ -34,7 +34,7 @@ export default class Vector {
     }
 
     toData(): VectorData {
-        return {x: this.x, y: this.y};
+        return { x: this.x, y: this.y };
     }
 
     equals(other: VectorData): boolean {

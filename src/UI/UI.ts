@@ -1,29 +1,29 @@
-import {AreaData} from '../Math/data/AreaData';
-import Font from '../Font/Font';
+import type Font from '../Font/Font';
+import type Mouse from '../Input/Mouse';
+import type PressedState from '../Input/PressedState';
+import type { AreaData } from '../Math/data/AreaData';
+import type { RangeData } from '../Math/data/RangeData';
+import type { VectorData } from '../Math/data/VectorData';
+import type NineSliceMargin from './NineSliceMargin';
+import TextAlign from '../Font/TextAlign';
 import IconButton from './IconButton';
 import Label from './Label';
-import Mouse from '../Input/Mouse';
 import NineSlice from './NineSlice';
-import NineSliceMargin from './NineSliceMargin';
-import PressedState from '../Input/PressedState';
-import {RangeData} from '../Math/data/RangeData';
 import Slider from './Slider';
-import TextAlign from '../Font/TextAlign';
 import TextButton from './TextButton';
 import TextField from './TextField';
 import Toggle from './Toggle';
-import {VectorData} from '../Math/data/VectorData';
 
 export default class UI {
-    private _font: Font|null = null;
-    private _mouse: Mouse|null = null;
-    private _mouseState: PressedState|null = null;
-    private _buttonImage: HTMLImageElement|null = null;
-    private _textFieldImage: HTMLImageElement|null = null;
-    private _panelImage: HTMLImageElement|null = null;
-    private _panelMargin: NineSliceMargin|null = null;
-    private _sliderImage: HTMLImageElement|null = null;
-    private _sliderHandleImage: HTMLImageElement|null = null;
+    private _font: Font | null = null;
+    private _mouse: Mouse | null = null;
+    private _mouseState: PressedState | null = null;
+    private _buttonImage: HTMLImageElement | null = null;
+    private _textFieldImage: HTMLImageElement | null = null;
+    private _panelImage: HTMLImageElement | null = null;
+    private _panelMargin: NineSliceMargin | null = null;
+    private _sliderImage: HTMLImageElement | null = null;
+    private _sliderHandleImage: HTMLImageElement | null = null;
 
     set font(font: Font) {
         this._font = font;

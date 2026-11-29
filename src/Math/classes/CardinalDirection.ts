@@ -1,7 +1,7 @@
-import {clockwise, counterClockwise, flip, fromVector, toVector} from '../functions/cardinalDirection';
-import {CardinalDirectionData} from '../data/CardinalDirectionData';
+import type { CardinalDirectionData } from '../data/CardinalDirectionData';
+import type { VectorData } from '../data/VectorData';
+import { clockwise, counterClockwise, flip, fromVector, toVector } from '../functions/cardinalDirection';
 import Vector from './Vector';
-import {VectorData} from '../data/VectorData';
 
 export default class CardinalDirection {
     private constructor(
@@ -39,8 +39,8 @@ export default class CardinalDirection {
     }
 
     static fromString(direction: CardinalDirectionData): CardinalDirection {
-        if (['-', 'e', 'n', 'w', 's'].indexOf(direction) === -1) {
-            throw new Error('Invalid direction: "' + direction + '".');
+        if (!['-', 'e', 'n', 'w', 's'].includes(direction)) {
+            throw new Error(`Invalid direction: "${direction}".`);
         }
 
         return new CardinalDirection(direction);
@@ -75,7 +75,7 @@ export default class CardinalDirection {
     }
 
     get vector(): Vector {
-        const {x, y} = toVector(this.direction);
+        const { x, y } = toVector(this.direction);
 
         return new Vector(x, y);
     }

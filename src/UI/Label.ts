@@ -1,6 +1,6 @@
-import Font from '../Font/Font';
+import type Font from '../Font/Font';
+import type { VectorData } from '../Math/data/VectorData';
 import TextAlign from '../Font/TextAlign';
-import {VectorData} from '../Math/data/VectorData';
 
 export default class Label {
     constructor(

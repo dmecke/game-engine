@@ -1,7 +1,6 @@
-import {VectorData} from '../Math/data/VectorData';
+import type { VectorData } from '../Math/data/VectorData';
 
 export default class MouseListener {
-
     constructor(
         private readonly code: number,
         private readonly callback: (position: VectorData) => void,

@@ -1,6 +1,6 @@
+import type { VectorData } from '../Math/data/VectorData';
 import Vector from '../Math/classes/Vector';
-import {VectorData} from '../Math/data/VectorData';
-import {multiply} from '../Math/functions/vector';
+import { multiply } from '../Math/functions/vector';
 
 export default class TileAnimation {
     constructor(

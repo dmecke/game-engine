@@ -1,8 +1,8 @@
-import {area, center} from '../functions/viewport';
+import type { VectorData } from '../../Math/data/VectorData';
+import type { ViewportData } from '../data/ViewportData';
 import Area from '../../Math/classes/Area';
 import Vector from '../../Math/classes/Vector';
-import {VectorData} from '../../Math/data/VectorData';
-import {ViewportData} from '../data/ViewportData';
+import { area, center } from '../functions/viewport';
 
 export default class Viewport {
     private readonly data: ViewportData;
@@ -10,7 +10,7 @@ export default class Viewport {
     constructor(
         size: VectorData,
     ) {
-        this.data = {size};
+        this.data = { size };
     }
 
     get size(): Vector {

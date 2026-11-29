@@ -1,21 +1,6 @@
-import Listener from './Listener';
-import Rumble from './Rumble';
+import type Rumble from './Rumble';
 import Vector from '../Math/classes/Vector';
-
-declare global {
-    interface Gamepad {
-        readonly vibrationActuator: GamepadHapticActuator;
-    }
-
-    interface GamepadHapticActuator {
-        playEffect(type: string, params: {
-            duration: number,
-            startDelay: number,
-            strongMagnitude: number,
-            weakMagnitude: number,
-        }): void;
-    }
-}
+import Listener from './Listener';
 
 export default class Gamepad {
     private readonly interval: number;
@@ -116,7 +101,8 @@ export default class Gamepad {
             this.downListeners.forEach(listener => listener.handle(index));
             this.anyDownCallbacks.forEach(callback => callback(index));
             this.pressedKeys.add(index);
-        } else {
+        }
+        else {
             if (this.pressedKeys.has(index)) {
                 this.releasedListeners.forEach(listener => listener.handle(index));
                 this.anyReleasedCallbacks.forEach(callback => callback(index));
@@ -132,8 +118,12 @@ export default class Gamepad {
         }
 
         this.analog[analogIndex] = new Vector(
-            index % 2 === 0 ? axis : this.analog[analogIndex].x,
-            index % 2 === 1 ? axis : this.analog[analogIndex].y,
+            index % 2 === 0
+                ? axis
+                : this.analog[analogIndex].x,
+            index % 2 === 1
+                ? axis
+                : this.analog[analogIndex].y,
         );
     }
 }

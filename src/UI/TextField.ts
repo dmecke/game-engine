@@ -1,11 +1,11 @@
-import {add, vec} from '../Math/functions/vector';
-import {contains, rect} from '../Math/functions/area';
+import type Font from '../Font/Font';
+import type Mouse from '../Input/Mouse';
+import type PressedState from '../Input/PressedState';
+import type { VectorData } from '../Math/data/VectorData';
 import CanvasSprite from '../Canvas/classes/CanvasSprite';
-import Font from '../Font/Font';
-import Mouse from '../Input/Mouse';
-import PressedState from '../Input/PressedState';
 import Vector from '../Math/classes/Vector';
-import {VectorData} from '../Math/data/VectorData';
+import { contains, rect } from '../Math/functions/area';
+import { add, vec } from '../Math/functions/vector';
 
 export default class TextField {
     private _selected = false;
@@ -21,14 +21,15 @@ export default class TextField {
         private readonly mouse: Mouse,
         private readonly mouseState: PressedState,
     ) {
-        window.addEventListener('keydown', e => {
+        window.addEventListener('keydown', (e) => {
             if (!this._selected) {
                 return;
             }
 
             if (e.key === 'Backspace') {
                 this.value = this.value.slice(0, -1);
-            } else if (e.key.length === 1) { // avoid special keys
+            }
+            else if (e.key.length === 1) { // avoid special keys
                 const char = e.key.toLowerCase();
 
                 if (!this.font.supportsCharacter(char)) {

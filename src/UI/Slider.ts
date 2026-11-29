@@ -1,12 +1,12 @@
-import {addX, vec} from '../Math/functions/vector';
-import {contains, rect} from '../Math/functions/area';
+import type Mouse from '../Input/Mouse';
+import type PressedState from '../Input/PressedState';
+import type { RangeData } from '../Math/data/RangeData';
+import type { VectorData } from '../Math/data/VectorData';
 import CanvasSprite from '../Canvas/classes/CanvasSprite';
-import Mouse from '../Input/Mouse';
-import PressedState from '../Input/PressedState';
-import {RangeData} from '../Math/data/RangeData';
 import Vector from '../Math/classes/Vector';
-import {VectorData} from '../Math/data/VectorData';
-import {clamp} from '../Math/functions/range';
+import { contains, rect } from '../Math/functions/area';
+import { clamp } from '../Math/functions/range';
+import { addX, vec } from '../Math/functions/vector';
 
 export default class Slider {
     private readonly onChangeListeners: (() => void)[] = [];
@@ -59,7 +59,9 @@ export default class Slider {
 
         new CanvasSprite(
             this.handle,
-            this.isHovered || this.selected ? vec(this.handle.width / 2, 0) : vec(),
+            this.isHovered || this.selected
+                ? vec(this.handle.width / 2, 0)
+                : vec(),
             vec(this.handle.width / 2, this.handle.height),
             this.handlePosition,
         ).draw(ctx);

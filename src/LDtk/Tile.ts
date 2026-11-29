@@ -1,4 +1,4 @@
-import {VectorData} from '../Math/data/VectorData';
+import type { VectorData } from '../Math/data/VectorData';
 
 export default class Tile {
     constructor(

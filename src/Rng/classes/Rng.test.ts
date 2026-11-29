@@ -1,11 +1,11 @@
-import {describe, expect, it} from 'vitest';
+import { describe, expect, it } from 'vitest';
 import Area from '../../Math/classes/Area';
 import Circle from '../../Math/classes/Circle';
 import Range from '../../Math/classes/Range';
-import Rng from './Rng';
 import Vector from '../../Math/classes/Vector';
+import Rng from './Rng';
 
-describe('Rng', () => {
+describe('rng', () => {
     it('should create a new instance of Rng', () => {
         expect(Rng.instance).toBeInstanceOf(Rng);
     });

@@ -1,6 +1,6 @@
-import {play, playAt} from '../functions/sfx';
-import {ConfigData} from '../data/ConfigData';
-import {VectorData} from '../../Math/data/VectorData';
+import type { VectorData } from '../../Math/data/VectorData';
+import type { ConfigData } from '../data/ConfigData';
+import { play, playAt } from '../functions/sfx';
 
 export default class Sfx {
     static readonly instance = new Sfx();
@@ -10,7 +10,7 @@ export default class Sfx {
         sfxVolume: 1.0,
         ambienceVolume: 1.0,
         maxAudioDistance: 100,
-    }
+    };
 
     set config(config: ConfigData) {
         this._config = config;

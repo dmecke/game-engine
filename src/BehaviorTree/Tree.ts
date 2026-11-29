@@ -1,6 +1,6 @@
-import Blackboard from './Blackboard';
-import Node from './Node';
-import Status from './Status';
+import type Blackboard from './Blackboard';
+import type Node from './Node';
+import type Status from './Status';
 import Tick from './Tick';
 
 export default class Tree<T> {

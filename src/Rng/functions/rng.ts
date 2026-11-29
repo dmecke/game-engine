@@ -1,14 +1,14 @@
-import {addX, addY, vec} from '../../Math/functions/vector';
-import {AreaData} from '../../Math/data/AreaData';
-import {CircleData} from '../../Math/data/CircleData';
-import {RangeData} from '../../Math/data/RangeData';
-import {RngData} from '../data/RngData';
-import {VectorData} from '../../Math/data/VectorData';
+import type { AreaData } from '../../Math/data/AreaData';
+import type { CircleData } from '../../Math/data/CircleData';
+import type { RangeData } from '../../Math/data/RangeData';
+import type { VectorData } from '../../Math/data/VectorData';
+import type { RngData } from '../data/RngData';
 import seedrandom from 'seedrandom';
+import { addX, addY, vec } from '../../Math/functions/vector';
 
 export function rng(): RngData {
     return {
-        seed: seedrandom(Math.random().toString())
+        seed: seedrandom(Math.random().toString()),
     };
 }
 
@@ -37,14 +37,18 @@ export function choose<T>(rng: RngData, array: T[]): T {
 }
 
 export function chooseMultiple<T>(rng: RngData, array: T[], amount: number): T[] {
-    const result: T[] = new Array(amount);
+    const result: T[] = [];
     let length = array.length;
-    const taken = new Array(length);
+    const taken: number[] = [];
 
     while (amount--) {
         const x = randomInt(rng, length);
-        result[amount] = array[x in taken ? taken[x] : x];
-        taken[x] = --length in taken ? taken[length] : length;
+        result[amount] = array[x in taken
+            ? taken[x]
+            : x];
+        taken[x] = --length in taken
+            ? taken[length]
+            : length;
     }
 
     return result;

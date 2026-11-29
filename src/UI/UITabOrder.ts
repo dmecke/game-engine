@@ -1,10 +1,10 @@
-import PressedState from '../Input/PressedState';
+import type PressedState from '../Input/PressedState';
 
 export default class UITabOrder {
-    private nodes: { selected: boolean, trigger?: () => void }[] = [];
+    private nodes: { selected: boolean; trigger?: () => void }[] = [];
     private index = 0;
 
-    add(node: { selected: boolean, trigger?: () => void }): void {
+    add(node: { selected: boolean; trigger?: () => void }): void {
         this.nodes.push(node);
     }
 
@@ -30,7 +30,7 @@ export default class UITabOrder {
         }
     }
 
-    private get selectedNode(): { selected: boolean, trigger?: () => void } {
+    private get selectedNode(): { selected: boolean; trigger?: () => void } {
         return this.nodes[this.index];
     }
 }

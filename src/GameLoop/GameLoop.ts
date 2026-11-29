@@ -1,8 +1,8 @@
 export default class GameLoop {
     private last = 0;
 
-    private _update: ((delta: number) => void)|null = null;
-    private _render: (() => void)|null = null;
+    private _update: ((delta: number) => void) | null = null;
+    private _render: (() => void) | null = null;
 
     constructor(
     ) {
@@ -59,7 +59,7 @@ export default class GameLoop {
             callback();
             const delay = performance.now() - start;
             setTimeout(fixedUpdate, Math.max(0, 1000 / fps - delay));
-        }
+        };
 
         setTimeout(fixedUpdate, 1000 / fps);
     }

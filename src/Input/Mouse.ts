@@ -1,9 +1,9 @@
-import {divide, floor, vec} from '../Math/functions/vector';
-import Canvas from '../Canvas/classes/Canvas';
+import type Canvas from '../Canvas/classes/Canvas';
+import type { VectorData } from '../Math/data/VectorData';
+import Vector from '../Math/classes/Vector';
+import { divide, floor, vec } from '../Math/functions/vector';
 import ListenerId from './ListenerId';
 import MouseListener from './MouseListener';
-import Vector from '../Math/classes/Vector';
-import {VectorData} from '../Math/data/VectorData';
 
 declare global {
     interface Window {

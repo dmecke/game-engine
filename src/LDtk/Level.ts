@@ -1,8 +1,8 @@
-import Entity from './Entity';
-import Layer from './Layer';
-import Tileset from './Tileset';
+import type Entity from './Entity';
+import type { Level as qtLevel } from './quicktype';
+import type Tileset from './Tileset';
 import Vector from '../Math/classes/Vector';
-import {Level as qtLevel} from './quicktype';
+import Layer from './Layer';
 
 export default class Level {
     readonly layers: Layer[];
@@ -11,9 +11,11 @@ export default class Level {
         private readonly level: qtLevel,
         private readonly tilesets: Tileset[],
     ) {
-        this.layers = this.level.layerInstances?.map(layer => {
+        this.layers = this.level.layerInstances?.map((layer) => {
             const tilesets = this.tilesets.filter(tileset => layer.__tilesetDefUid === tileset.uid);
-            const tileset = tilesets.length === 0 ? null : tilesets[0];
+            const tileset = tilesets.length === 0
+                ? null
+                : tilesets[0];
             return new Layer(layer, tileset);
         }).reverse() ?? [];
     }

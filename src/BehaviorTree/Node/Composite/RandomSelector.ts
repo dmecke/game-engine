@@ -1,7 +1,7 @@
-import Composite from '../Composite';
-import Node from '../../Node';
+import type Node from '../../Node';
+import type Tick from '../../Tick';
 import Status from '../../Status';
-import Tick from '../../Tick';
+import Composite from '../Composite';
 
 export default class RandomSelector<T> extends Composite<T> {
     private runningChild = 0;

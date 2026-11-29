@@ -1,8 +1,8 @@
-import {describe, expect, it} from 'vitest';
+import { describe, expect, it } from 'vitest';
 import CardinalDirection from './CardinalDirection';
 import Vector from './Vector';
 
-describe('CardinalDirection', () => {
+describe('cardinalDirection', () => {
     it('should return a none direction', () => {
         expect(CardinalDirection.none.toString()).toEqual('-');
     });
@@ -43,10 +43,10 @@ describe('CardinalDirection', () => {
         expect(CardinalDirection.fromVector(new Vector(-1, 0))).toEqual(CardinalDirection.west);
         expect(CardinalDirection.fromVector(new Vector(0, -1))).toEqual(CardinalDirection.north);
 
-        expect(CardinalDirection.fromVector(new Vector(.5, 0))).toEqual(CardinalDirection.east);
-        expect(CardinalDirection.fromVector(new Vector(0, .5))).toEqual(CardinalDirection.south);
-        expect(CardinalDirection.fromVector(new Vector(-.5, 0))).toEqual(CardinalDirection.west);
-        expect(CardinalDirection.fromVector(new Vector(0, -.5))).toEqual(CardinalDirection.north);
+        expect(CardinalDirection.fromVector(new Vector(0.5, 0))).toEqual(CardinalDirection.east);
+        expect(CardinalDirection.fromVector(new Vector(0, 0.5))).toEqual(CardinalDirection.south);
+        expect(CardinalDirection.fromVector(new Vector(-0.5, 0))).toEqual(CardinalDirection.west);
+        expect(CardinalDirection.fromVector(new Vector(0, -0.5))).toEqual(CardinalDirection.north);
     });
 
     it('should be able to use getters', () => {

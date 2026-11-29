@@ -1,7 +1,7 @@
-import {describe, expect, it} from 'vitest';
+import { describe, expect, it } from 'vitest';
 import Fps from './Fps';
 
-describe('Fps', () => {
+describe('fps', () => {
     it('should initialize with zero frames', () => {
         const fps = new Fps();
         expect(fps.fps).toEqual(0);

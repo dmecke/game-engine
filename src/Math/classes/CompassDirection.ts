@@ -1,7 +1,7 @@
-import {fromVector, toVector} from '../functions/compassDirection';
-import {CompassDirectionData} from '../data/CompassDirectionData';
+import type { CompassDirectionData } from '../data/CompassDirectionData';
+import type { VectorData } from '../data/VectorData';
+import { fromVector, toVector } from '../functions/compassDirection';
 import Vector from './Vector';
-import {VectorData} from '../data/VectorData';
 
 export default class CompassDirection {
     private constructor(
@@ -63,7 +63,7 @@ export default class CompassDirection {
     }
 
     get vector(): Vector {
-        const {x, y} = toVector(this.direction);
+        const { x, y } = toVector(this.direction);
 
         return new Vector(x, y);
     }

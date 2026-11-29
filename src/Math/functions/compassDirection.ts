@@ -1,5 +1,5 @@
-import {CompassDirectionData} from '../data/CompassDirectionData';
-import {VectorData} from '../data/VectorData';
+import type { CompassDirectionData } from '../data/CompassDirectionData';
+import type { VectorData } from '../data/VectorData';
 
 export function fromVector(vector: VectorData): CompassDirectionData {
     // https://lemire.me/blog/2022/07/24/round-a-direction-vector-to-the-nearest-8-way-compass/
@@ -26,8 +26,16 @@ export function fromVector(vector: VectorData): CompassDirectionData {
 }
 
 export function toVector(direction: CompassDirectionData): VectorData {
-    const x = direction.includes('e') ? 1 : direction.includes('w') ? -1 : 0;
-    const y = direction.includes('s') ? 1 : direction.includes('n') ? -1 : 0;
+    const x = direction.includes('e')
+        ? 1
+        : direction.includes('w')
+            ? -1
+            : 0;
+    const y = direction.includes('s')
+        ? 1
+        : direction.includes('n')
+            ? -1
+            : 0;
 
-    return {x, y};
+    return { x, y };
 }

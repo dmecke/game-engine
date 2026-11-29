@@ -1,7 +1,7 @@
-import {describe, expect, it} from 'vitest';
+import { describe, expect, it } from 'vitest';
 import Range from './Range';
 
-describe('Range', () => {
+describe('range', () => {
     it('throws an error if min value is greater than max value', () => {
         expect(() => new Range(5, 3)).toThrowError('Min value of range must not be bigger than max value: 5 -> 3.');
     });

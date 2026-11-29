@@ -1,9 +1,9 @@
-import Event from './Event';
+import type Event from './Event';
 import ListenerId from './ListenerId';
 
 export default class EventBus {
     static readonly instance = new EventBus();
-    private subscribers: Map<string, Map<ListenerId, { priority: number, callback: (event: Event) => void }>> = new Map();
+    private subscribers: Map<string, Map<ListenerId, { priority: number; callback: (event: Event) => void }>> = new Map();
 
     private constructor() {}
 

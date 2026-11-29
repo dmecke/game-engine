@@ -1,6 +1,6 @@
-import {multiply, vec} from '../../Math/functions/vector';
+import type { VectorData } from '../../Math/data/VectorData';
+import { multiply, vec } from '../../Math/functions/vector';
 import Canvas from './Canvas';
-import {VectorData} from '../../Math/data/VectorData';
 import Viewport from './Viewport';
 
 export default class StaticCanvas extends Canvas {

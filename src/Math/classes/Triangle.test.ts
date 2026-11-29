@@ -1,9 +1,9 @@
-import {describe, expect, it} from 'vitest';
+import { describe, expect, it } from 'vitest';
 import Line from './Line';
 import Triangle from './Triangle';
 import Vector from './Vector';
 
-describe('Triangle', () => {
+describe('triangle', () => {
     it('can return its vertices', () => {
         const vertex1 = new Vector(0, 0);
         const vertex2 = new Vector(1, 0);

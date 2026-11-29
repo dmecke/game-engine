@@ -1,7 +1,7 @@
-import {AnimationDefinitionData} from '../data/AnimationDefinitionData';
-import CompassDirection from '../../Math/classes/CompassDirection';
-import {directionMapping} from '../functions/animationType';
-import {loops} from '../functions/animationDefinition';
+import type CompassDirection from '../../Math/classes/CompassDirection';
+import type { AnimationDefinitionData } from '../data/AnimationDefinitionData';
+import { loops } from '../functions/animationDefinition';
+import { directionMapping } from '../functions/animationType';
 
 export default class AnimationType {
     constructor(

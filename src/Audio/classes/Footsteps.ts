@@ -1,6 +1,6 @@
+import type { VectorData } from '../../Math/data/VectorData';
+import { length } from '../../Math/functions/vector';
 import Sfx from './Sfx';
-import {VectorData} from '../../Math/data/VectorData';
-import {length} from '../../Math/functions/vector';
 
 export default class Footsteps {
     private soundQueue: string[] = [];
@@ -12,7 +12,7 @@ export default class Footsteps {
         private readonly directory: string,
         private readonly prefix: string,
     ) {
-        this.numbers = Array.from({length: numberOfFiles}, (_, i) => (i + 1).toString());
+        this.numbers = Array.from({ length: numberOfFiles }, (_, i) => (i + 1).toString());
         this.updateQueue();
     }
 
@@ -20,7 +20,7 @@ export default class Footsteps {
         this.timer = 0;
     }
 
-    update(character: { position: VectorData, movement: VectorData }): void {
+    update(character: { position: VectorData; movement: VectorData }): void {
         if (Math.floor(this.timer) % 25 === 0) {
             const snd = this.soundQueue.shift();
             Sfx.instance.playAt(`${this.directory}/${this.prefix}${snd}.mp3`, character.position, 0.15);

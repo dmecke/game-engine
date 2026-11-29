@@ -1,4 +1,4 @@
-import State from './State';
+import type State from './State';
 
 export default class StateMachine<T> {
     private _previous: string;

@@ -1,8 +1,8 @@
-import {describe, expect, it} from 'vitest';
+import { describe, expect, it } from 'vitest';
 import Circle from './Circle';
 import Vector from './Vector';
 
-describe('Circle', () => {
+describe('circle', () => {
     it('has a diameter equal to twice its radius', () => {
         const circle = new Circle(new Vector(0, 0), 5);
 

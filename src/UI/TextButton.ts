@@ -1,9 +1,9 @@
+import type Font from '../Font/Font';
+import type Mouse from '../Input/Mouse';
+import type PressedState from '../Input/PressedState';
+import type { VectorData } from '../Math/data/VectorData';
+import { addY } from '../Math/functions/vector';
 import Button from './Button';
-import Font from '../Font/Font';
-import Mouse from '../Input/Mouse';
-import PressedState from '../Input/PressedState';
-import {VectorData} from '../Math/data/VectorData';
-import {addY} from '../Math/functions/vector';
 
 export default class TextButton extends Button {
     constructor(

@@ -1,7 +1,7 @@
-import {contains, diameter} from '../functions/circle';
-import {CircleData} from '../data/CircleData';
-import {VectorData} from '../data/VectorData';
-import {vec} from '../functions/vector';
+import type { CircleData } from '../data/CircleData';
+import type { VectorData } from '../data/VectorData';
+import { contains, diameter } from '../functions/circle';
+import { vec } from '../functions/vector';
 
 export default class Circle {
     constructor(

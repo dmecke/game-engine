@@ -1,8 +1,8 @@
-import {cross, subtract} from './vector';
-import {LineData} from '../data/LineData';
-import {TriangleData} from '../data/TriangleData';
-import {VectorData} from '../data/VectorData';
-import {line} from './line';
+import type { LineData } from '../data/LineData';
+import type { TriangleData } from '../data/TriangleData';
+import type { VectorData } from '../data/VectorData';
+import { line } from './line';
+import { cross, subtract } from './vector';
 
 export function vertices(triangle: TriangleData): [VectorData, VectorData, VectorData] {
     return [triangle.a, triangle.b, triangle.c];

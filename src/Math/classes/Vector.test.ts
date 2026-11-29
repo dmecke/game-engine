@@ -1,7 +1,7 @@
-import {describe, expect, it} from 'vitest';
+import { describe, expect, it } from 'vitest';
 import Vector from './Vector';
 
-describe('Vector', () => {
+describe('vector', () => {
     it('should return a null vector', () => {
         expect(Vector.null()).toEqual(new Vector(0, 0));
     });

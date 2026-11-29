@@ -1,5 +1,5 @@
-import {black, blue, cyan, equals, fromInts, green, magenta, merge, olive, purple, red, teal, toString, white, yellow} from '../functions/color';
-import {ColorData} from '../data/ColorData';
+import type { ColorData } from '../data/ColorData';
+import { black, blue, cyan, equals, fromInts, green, magenta, merge, olive, purple, red, teal, toString, white, yellow } from '../functions/color';
 
 export default class Color {
     private constructor(

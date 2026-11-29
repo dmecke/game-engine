@@ -1,9 +1,9 @@
-import {AnimationData} from '../data/AnimationData';
-import {CompassDirectionData} from '../../Math/data/CompassDirectionData';
-import {VectorData} from '../../Math/data/VectorData';
-import {directionMapping} from './animationType';
-import {loops} from './animationDefinition';
-import {vec} from '../../Math/functions/vector';
+import type { CompassDirectionData } from '../../Math/data/CompassDirectionData';
+import type { VectorData } from '../../Math/data/VectorData';
+import type { AnimationData } from '../data/AnimationData';
+import { vec } from '../../Math/functions/vector';
+import { loops } from './animationDefinition';
+import { directionMapping } from './animationType';
 
 export function getOffset(animation: AnimationData, direction: CompassDirectionData): VectorData {
     return vec(

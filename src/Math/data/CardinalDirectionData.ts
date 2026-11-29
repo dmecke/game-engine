@@ -1,1 +1,1 @@
-export type CardinalDirectionData = 'e'|'n'|'w'|'s'|'-';
+export type CardinalDirectionData = 'e' | 'n' | 'w' | 's' | '-';

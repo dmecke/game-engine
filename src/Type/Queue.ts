@@ -5,7 +5,7 @@ export default class Queue<T> {
         this.elements.push(element);
     }
 
-    dequeue(): T|null {
+    dequeue(): T | null {
         return this.elements.shift() ?? null;
     }
 

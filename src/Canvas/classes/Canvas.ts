@@ -1,4 +1,4 @@
-import Viewport from './Viewport';
+import type Viewport from './Viewport';
 
 export default abstract class Canvas {
     readonly canvas: HTMLCanvasElement;
@@ -6,7 +6,7 @@ export default abstract class Canvas {
     protected constructor(
         id: string,
     ) {
-        const canvas = document.getElementById(id) as HTMLCanvasElement|null;
+        const canvas = document.getElementById(id) as HTMLCanvasElement | null;
         if (canvas === null) {
             throw new Error(`Could not find a canvas with id ${id}.`);
         }

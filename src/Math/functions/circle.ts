@@ -1,6 +1,6 @@
-import {CircleData} from '../data/CircleData';
-import {VectorData} from '../data/VectorData';
-import {distanceTo} from './vector';
+import type { CircleData } from '../data/CircleData';
+import type { VectorData } from '../data/VectorData';
+import { distanceTo } from './vector';
 
 export function diameter(circle: CircleData) {
     return circle.radius * 2;

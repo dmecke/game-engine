@@ -1,12 +1,12 @@
-import {AreaData} from '../data/AreaData';
-import {CircleData} from '../data/CircleData';
-import {VectorData} from '../data/VectorData';
+import type { AreaData } from '../data/AreaData';
+import type { CircleData } from '../data/CircleData';
+import type { VectorData } from '../data/VectorData';
 import clampScalar from './clamp';
 import lerp from './lerp';
 import radToDeg from './radToDeg';
 
 export function vec(x = 0, y = 0): VectorData {
-    return {x, y};
+    return { x, y };
 }
 
 export function fromDirection(direction: number, length: number): VectorData {
@@ -103,7 +103,7 @@ export function divide(a: VectorData, divisor: number): VectorData {
 }
 
 export function distanceSquaredTo(a: VectorData, b: VectorData): number {
-    return Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2);
+    return (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
 }
 
 export function distanceTo(a: VectorData, b: VectorData): number {

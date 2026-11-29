@@ -1,4 +1,4 @@
-import {ColorData} from '../data/ColorData';
+import type { ColorData } from '../data/ColorData';
 
 export function fromInts(red: number, green: number, blue: number): ColorData {
     return {

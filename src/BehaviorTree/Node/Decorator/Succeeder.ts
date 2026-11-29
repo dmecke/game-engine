@@ -1,6 +1,6 @@
-import Decorator from '../Decorator';
+import type Tick from '../../Tick';
 import Status from '../../Status';
-import Tick from '../../Tick';
+import Decorator from '../Decorator';
 
 export default class Succeeder<T> extends Decorator<T> {
     description = 'I am successful no matter what.';

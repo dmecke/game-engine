@@ -1,0 +1,3 @@
+# The browser-support floor, read by eslint.config.ts (eslint-plugin-compat).
+# The engine ships inside the games, so keep it in sync with theirs.
+extends browserslist-config-baseline

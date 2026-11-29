@@ -1,4 +1,4 @@
-import {ConfigData} from '../data/ConfigData';
+import type { ConfigData } from '../data/ConfigData';
 import { play } from '../functions/ambience';
 
 export default class Ambience {
@@ -9,7 +9,7 @@ export default class Ambience {
         sfxVolume: 1.0,
         ambienceVolume: 1.0,
         maxAudioDistance: 100,
-    }
+    };
 
     set config(config: ConfigData) {
         this._config = config;

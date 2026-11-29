@@ -1,4 +1,4 @@
-import {TilesetDefinition} from './quicktype';
+import type { TilesetDefinition } from './quicktype';
 
 export default class Tileset {
     private readonly enumTags = new Map<string, number[]>();
@@ -8,10 +8,11 @@ export default class Tileset {
         private readonly tileset: TilesetDefinition,
     ) {
         this.tileset.enumTags.forEach(enumTag => this.enumTags.set(enumTag.enumValueId, enumTag.tileIds));
-        this.tileset.customData.forEach(customData => {
+        this.tileset.customData.forEach((customData) => {
             try {
                 this.metadata.set(customData.tileId, JSON.parse(customData.data));
-            } catch (e) {
+            }
+            catch (e) {
                 console.error(`Could not parse custom data:\n${customData.data}`);
                 throw e;
             }

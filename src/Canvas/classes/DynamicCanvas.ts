@@ -1,6 +1,6 @@
+import { vec } from '../../Math/functions/vector';
 import Canvas from './Canvas';
 import Viewport from './Viewport';
-import {vec} from '../../Math/functions/vector';
 
 export default class DynamicCanvas extends Canvas {
     /**
@@ -25,7 +25,9 @@ export default class DynamicCanvas extends Canvas {
     }
 
     resize(): void {
-        const scale = (this.targetType === 'width' ? window.innerWidth : window.innerHeight) / this.targetSize;
+        const scale = (this.targetType === 'width'
+            ? window.innerWidth
+            : window.innerHeight) / this.targetSize;
         this.canvas.width = window.innerWidth / scale;
         this.canvas.height = window.innerHeight / scale;
     }

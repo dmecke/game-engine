@@ -1,7 +1,7 @@
-import Decorator from '../Decorator';
-import Node from '../../Node';
+import type Node from '../../Node';
+import type Tick from '../../Tick';
 import Status from '../../Status';
-import Tick from '../../Tick';
+import Decorator from '../Decorator';
 
 export default class Repeater<T> extends Decorator<T> {
     description = 'I do following thing x times.';

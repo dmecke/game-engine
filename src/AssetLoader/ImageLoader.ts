@@ -1,6 +1,6 @@
+import type { VectorData } from '../Math/data/VectorData';
 import CanvasSprite from '../Canvas/classes/CanvasSprite';
 import Progress from './Progress';
-import {VectorData} from '../Math/data/VectorData';
 
 export default class ImageLoader {
     static readonly instance = new ImageLoader();
@@ -13,7 +13,7 @@ export default class ImageLoader {
     static loadImages(images: string[]): Promise<void> {
         ImageLoader.instance.progress = new Progress(images.length);
 
-        return new Promise(resolve => {
+        return new Promise((resolve) => {
             if (images.length === 0) {
                 resolve();
             }
@@ -27,7 +27,7 @@ export default class ImageLoader {
                     if (ImageLoader.instance.progress.isDone()) {
                         resolve();
                     }
-                }
+                };
                 ImageLoader.instance.images.set(image, img);
             }
         });

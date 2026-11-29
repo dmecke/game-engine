@@ -1,7 +1,7 @@
+import type Mouse from '../Input/Mouse';
+import type PressedState from '../Input/PressedState';
+import type { VectorData } from '../Math/data/VectorData';
 import Button from './Button';
-import Mouse from '../Input/Mouse';
-import PressedState from '../Input/PressedState';
-import {VectorData} from '../Math/data/VectorData';
 
 export default class IconButton extends Button {
     constructor(

@@ -1,5 +1,5 @@
-import Blackboard from './Blackboard';
-import Node from './Node';
+import type Blackboard from './Blackboard';
+import type Node from './Node';
 import Status from './Status';
 
 export default class Tick<T> {
@@ -31,7 +31,8 @@ export default class Tick<T> {
         if (this.debug) {
             if (node.isLeaf) {
                 console.log(`%c${this.getName(status)} ${node.description}`, `color: ${this.getColor(status)}`);
-            } else {
+            }
+            else {
                 console.groupEnd();
             }
         }

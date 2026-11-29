@@ -1,5 +1,5 @@
-import {CompassDirectionData} from '../../Math/data/CompassDirectionData';
-import {DirectionMappingData} from '../data/AnimationDefinitionData';
+import type { CompassDirectionData } from '../../Math/data/CompassDirectionData';
+import type { DirectionMappingData } from '../data/AnimationDefinitionData';
 
 export function directionMapping(directionMapping: DirectionMappingData, direction: CompassDirectionData): number {
     switch (directionMapping) {

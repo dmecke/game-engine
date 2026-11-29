@@ -1,5 +1,5 @@
-import {AreaData} from '../Math/data/AreaData';
-import {VectorData} from '../Math/data/VectorData';
+import type { AreaData } from '../Math/data/AreaData';
+import type { VectorData } from '../Math/data/VectorData';
 
 export default class Entity {
     constructor(
@@ -7,7 +7,7 @@ export default class Entity {
         public name: string,
         public position: VectorData,
         readonly offset: VectorData,
-        readonly spriteArea: AreaData|null,
+        readonly spriteArea: AreaData | null,
         readonly properties: Record<string, unknown>,
     ) {
     }

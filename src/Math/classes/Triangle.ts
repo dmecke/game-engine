@@ -1,7 +1,7 @@
-import {area, lines, vertices} from '../functions/triangle';
+import type { VectorData } from '../data/VectorData';
+import { area, lines, vertices } from '../functions/triangle';
 import Line from './Line';
 import Vector from './Vector';
-import {VectorData} from '../data/VectorData';
 
 export default class Triangle {
     constructor(

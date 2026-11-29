@@ -1,8 +1,8 @@
-import {describe, expect, it, vi} from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { vec } from '../../Math/functions/vector';
 import CanvasSprite from './CanvasSprite';
-import {vec} from '../../Math/functions/vector';
 
-describe('CanvasSprite', () => {
+describe('canvasSprite', () => {
     it('should draw the sprite on the canvas', () => {
         const image = new Image();
         const offset = vec();

@@ -1,9 +1,9 @@
-import {chance, choose, chooseMultiple, getRandomPointInArea, randomFloat, randomFloatBetween, randomFloatInRange, randomInt, randomIntBetween, randomPointInCircle, rng} from '../functions/rng';
-import Area from '../../Math/classes/Area';
-import Circle from '../../Math/classes/Circle';
-import Range from '../../Math/classes/Range';
-import {RngData} from '../data/RngData';
+import type Area from '../../Math/classes/Area';
+import type Circle from '../../Math/classes/Circle';
+import type Range from '../../Math/classes/Range';
+import type { RngData } from '../data/RngData';
 import Vector from '../../Math/classes/Vector';
+import { chance, choose, chooseMultiple, getRandomPointInArea, randomFloat, randomFloatBetween, randomFloatInRange, randomInt, randomIntBetween, randomPointInCircle, rng } from '../functions/rng';
 
 export default class Rng {
     static readonly instance = new Rng();

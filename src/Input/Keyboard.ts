@@ -73,7 +73,14 @@ export default class Keyboard {
     }
 
     private static preventDefault(event: KeyboardEvent): void {
-        if (['Tab', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].indexOf(event.code) === -1) {
+        if (![
+            'Tab',
+            'Space',
+            'ArrowUp',
+            'ArrowDown',
+            'ArrowLeft',
+            'ArrowRight',
+        ].includes(event.code)) {
             return;
         }
 

@@ -1,19 +1,19 @@
-import {addX, subtractX, vec} from '../Math/functions/vector';
-import FontFace from './FontFace';
-import Glyph from './Glyph';
+import type { VectorData } from '../Math/data/VectorData';
+import type FontFace from './FontFace';
+import type Glyph from './Glyph';
+import type Typist from './Typist';
 import ImageLoader from '../AssetLoader/ImageLoader';
-import TextAlign from './TextAlign';
-import Typist from './Typist';
 import Vector from '../Math/classes/Vector';
-import {VectorData} from '../Math/data/VectorData';
+import { addX, subtractX, vec } from '../Math/functions/vector';
+import TextAlign from './TextAlign';
 
 export default class Font {
     private position = vec();
     private _style: string;
     private _align = TextAlign.left;
     private _width = new Map<string, number>();
-    private _wrap: number|null = null;
-    private _typist: Typist|null = null;
+    private _wrap: number | null = null;
+    private _typist: Typist | null = null;
     private _text = '';
 
     private glyphs: Glyph[];
@@ -93,7 +93,8 @@ export default class Font {
             if (this._wrap !== null && isNewWordStart && lineWidth + upcomingWordWidth > this._wrap) {
                 lineWidth = 0;
                 position = vec(this.xStart, position.y + this.fontFace.height);
-            } else {
+            }
+            else {
                 lineWidth += glyph.width + 1;
             }
             ImageLoader.instance.fromName(
@@ -114,14 +115,16 @@ export default class Font {
             case TextAlign.right:
                 if (this._wrap === null) {
                     return subtractX(this.position, this.width).x;
-                } else {
+                }
+                else {
                     return Math.min(subtractX(this.position, this.width).x, this._wrap);
                 }
 
             case TextAlign.center:
                 if (this._wrap === null) {
                     return subtractX(this.position, Math.floor(this.width / 2)).x;
-                } else {
+                }
+                else {
                     return Math.min(subtractX(this.position, Math.floor(this.width / 2)).x, this._wrap);
                 }
         }
@@ -134,7 +137,7 @@ export default class Font {
             throw new Error('Can only get a glyph for a single char.');
         }
 
-        if (this.glyphs.filter(glyph => glyph.char === char).length === 0) {
+        if (!this.glyphs.some(glyph => glyph.char === char)) {
             throw new Error(`Char "${char}" does not exist in font face "${this.fontFace.constructor.name}".`);
         }
 

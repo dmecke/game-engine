@@ -1,9 +1,9 @@
-import {bottom, left, right, top} from '../Math/functions/area';
-import {AreaData} from '../Math/data/AreaData';
+import type { AreaData } from '../Math/data/AreaData';
 import Vector from '../Math/classes/Vector';
+import { bottom, left, right, top } from '../Math/functions/area';
 
 export default class Grid<T> {
-    private grid: Map<number, Map<number, T|null>> = new Map();
+    private grid: Map<number, Map<number, T | null>> = new Map();
 
     constructor(
         readonly width: number,
@@ -11,7 +11,7 @@ export default class Grid<T> {
     ) {
     }
 
-    get(x: number, y: number): T|null {
+    get(x: number, y: number): T | null {
         const row = this.grid.get(x);
         if (!row) {
             return null;
@@ -44,13 +44,14 @@ export default class Grid<T> {
         }
     }
 
-    indexOfMin(area: AreaData): Vector|null {
-        let minIndex: Vector|null = null;
+    indexOfMin(area: AreaData): Vector | null {
+        let minIndex: Vector | null = null;
         for (let x = left(area); x < right(area); x++) {
             for (let y = top(area); y < bottom(area); y++) {
                 if (minIndex === null) {
                     minIndex = new Vector(x, y);
-                } else {
+                }
+                else {
                     const value = this.get(x, y);
                     const minValue = this.get(minIndex.x, minIndex.y);
                     if (value && minValue && value < minValue) {
