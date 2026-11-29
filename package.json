@@ -19,7 +19,7 @@
         "lib/**/*"
     ],
     "scripts": {
-        "build": "tsc -p tsconfig.build.json",
+        "build": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
         "lint": "eslint",
         "lint:fix": "eslint --fix",
         "typecheck": "tsc --noEmit",
