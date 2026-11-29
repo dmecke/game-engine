@@ -31,15 +31,15 @@
         "postversion": "git push && git push --tags"
     },
     "dependencies": {
-        "howler": "^2.2.3",
+        "howler": "^2.2.4",
         "pathfinding": "^0.4.18",
         "seedrandom": "^3.0.5"
     },
     "devDependencies": {
         "@antfu/eslint-config": "^10.0.0",
-        "@types/howler": "^2.2.7",
+        "@types/howler": "^2.2.13",
         "@types/node": "^24.19.4",
-        "@types/pathfinding": "^0.0.6",
+        "@types/pathfinding": "^0.1.0",
         "@types/seedrandom": "^3.0.8",
         "browserslist-config-baseline": "^0.5.0",
         "eslint": "^10.16.0",

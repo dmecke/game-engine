@@ -24,7 +24,6 @@ export default class Grid {
 
     getPath(origin: VectorData, destination: VectorData, allowDiagonal = true): Vector[] {
         return new PF
-            // @ts-expect-error -- @types/pathfinding omits the legacy allowDiagonal/dontCrossCorners options the runtime still reads.
             .AStarFinder({ allowDiagonal, dontCrossCorners: allowDiagonal })
             .findPath(origin.x, origin.y, destination.x, destination.y, this.grid.clone())
             .map(cell => new Vector(cell[0], cell[1]))
