@@ -1,0 +1,98 @@
+import Animation from '../../../src/Animation/classes/Animation';
+import {AnimationData} from '../../../src/Animation/data/AnimationData';
+import {AnimationDefinitionData} from '../../../src/Animation/data/AnimationDefinitionData';
+import AnimationType from '../../../src/Animation/classes/AnimationType';
+import CompassDirection from '../../../src/Math/classes/CompassDirection';
+import Vector from '../../../src/Math/classes/Vector';
+
+const idle: AnimationDefinitionData = {name: 'idle', frames: 4, frameDuration: 10, directionMapping: 'orthogonally', loops: true};
+const attack: AnimationDefinitionData = {name: 'attack', frames: 2, frameDuration: 5, directionMapping: 'eightdirectionally', loops: true};
+
+function createData(definition: AnimationDefinitionData): AnimationData {
+    return {timer: 0, definition, ended: false};
+}
+
+function updateTimes(animation: Animation, times: number): void {
+    for (let i = 0; i < times; i++) {
+        animation.update();
+    }
+}
+
+describe('Animation', () => {
+    describe('after switching the type', () => {
+        it('advances frames with the new type\'s timing', () => {
+            const animation = new Animation(createData(idle));
+
+            animation.type = new AnimationType(attack);
+            updateTimes(animation, 5);
+
+            expect(animation.index).toBe(1);
+        });
+
+        it('stores the new definition in the caller\'s animation data', () => {
+            const data = createData(idle);
+            const animation = new Animation(data);
+
+            animation.type = new AnimationType(attack);
+
+            expect(data.definition).toEqual(attack);
+            expect(animation.type.definition).toEqual(attack);
+        });
+
+        it('uses the new type\'s direction mapping for the offset', () => {
+            const animation = new Animation(createData(idle));
+
+            animation.type = new AnimationType(attack);
+
+            expect(animation.getOffset(CompassDirection.southEast)).toEqual(new Vector(0, 4));
+        });
+
+        it('ends a non-looping type after the new type\'s duration', () => {
+            const data = createData(idle);
+            const animation = new Animation(data);
+
+            animation.type = new AnimationType({...attack, name: 'die', loops: false});
+            updateTimes(animation, 9);
+
+            expect(data.ended).toBe(false);
+
+            updateTimes(animation, 1);
+
+            expect(data.ended).toBe(true);
+            expect(animation.index).toBe(1);
+        });
+
+        it('notifies frame changed listeners on the new type\'s frame boundaries', () => {
+            const animation = new Animation(createData(idle));
+            const onFrameChanged = jest.fn();
+
+            animation.type = new AnimationType(attack);
+            animation.onFrameChanged(onFrameChanged);
+            updateTimes(animation, 10);
+
+            expect(onFrameChanged.mock.calls).toEqual([[1], [0]]);
+        });
+    });
+
+    it('returns the same type instance until the type changes', () => {
+        const animation = new Animation(createData(idle));
+
+        expect(animation.type).toBe(animation.type);
+    });
+
+    describe('when setting a type with the same name', () => {
+        it('keeps timer and callbacks', () => {
+            const data = createData(idle);
+            const animation = new Animation(data);
+            const onFrameChanged = jest.fn();
+            animation.onFrameChanged(onFrameChanged);
+            updateTimes(animation, 3);
+
+            animation.type = new AnimationType({...idle});
+            updateTimes(animation, 7);
+
+            expect(data.timer).toBe(10);
+            expect(onFrameChanged).toHaveBeenCalledWith(1);
+        });
+    });
+});

@@ -5,7 +5,7 @@ import CompassDirection from '../../Math/classes/CompassDirection';
 import Vector from '../../Math/classes/Vector';
 
 export default class Animation {
-    private _type: AnimationType;
+    private cachedType?: AnimationType;
     private frameChangedCallbacks: ((frame: number) => void)[] = [];
     private frameChangedToCallbacks: Map<number, (() => void)[]> = new Map();
     private endedCallbacks: (() => void)[] = [];
@@ -13,7 +13,6 @@ export default class Animation {
     constructor(
         private data: AnimationData,
     ) {
-        this._type = new AnimationType(data.definition);
     }
 
     private get timer(): number {
@@ -76,15 +75,20 @@ export default class Animation {
     }
 
     get type(): AnimationType {
-        return this._type;
+        // Cached so callers get a stable identity and update() doesn't allocate each tick.
+        if (this.cachedType?.definition !== this.data.definition) {
+            this.cachedType = new AnimationType(this.data.definition);
+        }
+
+        return this.cachedType;
     }
 
     set type(type: AnimationType) {
-        if (this._type.name === type.name) {
+        if (this.type.name === type.name) {
             return;
         }
 
-        this._type = type;
+        this.data.definition = type.definition;
         this.timer = 0;
         this.frameChangedCallbacks = [];
         this.frameChangedToCallbacks = new Map();
