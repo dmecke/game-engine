@@ -104,10 +104,15 @@ export default class TextField {
         this.onChangeListeners.forEach(listener => listener());
     }
 
+    get selected(): boolean {
+        return this._selected;
+    }
+
     set selected(selected: boolean) {
         const oldValue = this._selected;
         this._selected = selected;
         if (selected && !oldValue) {
+            this.cursorBlinkStart = performance.now();
             this.onSelectedListeners.forEach(listener => listener());
         }
     }

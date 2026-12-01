@@ -174,6 +174,16 @@ describe('textField', () => {
             expect(drawCursors(field)).toHaveLength(1);
         });
 
+        it('is visible right after the field gets selected', () => {
+            const now = vi.spyOn(performance, 'now').mockReturnValue(1000);
+            const field = createField('ab');
+
+            now.mockReturnValue(1600);
+            field.trigger();
+
+            expect(drawCursors(field)).toHaveLength(1);
+        });
+
         it('is visible right after the value changes', () => {
             const now = vi.spyOn(performance, 'now').mockReturnValue(1000);
             const field = createField('ab');
@@ -191,6 +201,19 @@ describe('textField', () => {
             const field = createField('ab');
 
             expect(drawCursors(field)).toEqual([]);
+        });
+    });
+
+    describe('selected', () => {
+        it('reports whether the field is selected', () => {
+            const field = createField('ab');
+            expect(field.selected).toBe(false);
+
+            field.trigger();
+            expect(field.selected).toBe(true);
+
+            field.selected = false;
+            expect(field.selected).toBe(false);
         });
     });
 });
