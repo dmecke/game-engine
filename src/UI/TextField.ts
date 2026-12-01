@@ -7,11 +7,19 @@ import Vector from '../Math/classes/Vector';
 import { contains, rect } from '../Math/functions/area';
 import { add, vec } from '../Math/functions/vector';
 
+const CURSOR_BLINK_INTERVAL_MS = 500;
+
+export interface TextFieldOptions {
+    maxLength?: number;
+}
+
 export default class TextField {
     private _selected = false;
     private readonly onChangeListeners: (() => void)[] = [];
     private readonly onSelectedListeners: (() => void)[] = [];
+    private readonly onSubmitListeners: ((value: string) => void)[] = [];
     private controller = new AbortController();
+    private cursorBlinkStart = performance.now();
 
     constructor(
         private readonly font: Font,
@@ -20,16 +28,24 @@ export default class TextField {
         private _value: string,
         private readonly mouse: Mouse,
         private readonly mouseState: PressedState,
+        private readonly options: TextFieldOptions = {},
     ) {
         window.addEventListener('keydown', (e) => {
             if (!this._selected) {
                 return;
             }
 
-            if (e.key === 'Backspace') {
+            if (e.key === 'Enter' || e.code === 'NumpadEnter') {
+                this.onSubmitListeners.forEach(listener => listener(this._value));
+            }
+            else if (e.key === 'Backspace') {
                 this.value = this.value.slice(0, -1);
             }
             else if (e.key.length === 1) { // avoid special keys
+                if (this.isFull) {
+                    return;
+                }
+
                 const char = e.key.toLowerCase();
 
                 if (!this.font.supportsCharacter(char)) {
@@ -57,7 +73,21 @@ export default class TextField {
             this.position,
         ).draw(ctx);
 
-        this.font.at(add(this.position, vec(4, 2))).alignLeft().text(this._value).draw(ctx);
+        const textPosition = add(this.position, vec(4, 2));
+        this.font.at(textPosition).alignLeft().text(this._value).draw(ctx);
+
+        if (this._selected && this.isCursorVisible) {
+            this.drawCursor(ctx, textPosition);
+        }
+    }
+
+    private drawCursor(ctx: CanvasRenderingContext2D, textPosition: VectorData): void {
+        const textWidth = this.font.text(this._value).getWidth();
+        const trailingGap = this._value.length > 0
+            ? 1
+            : 0;
+        ctx.fillStyle = this.font.getStyle();
+        ctx.fillRect(textPosition.x + textWidth + trailingGap, textPosition.y, 1, this.font.getHeight());
     }
 
     trigger(): void {
@@ -70,6 +100,7 @@ export default class TextField {
 
     set value(value: string) {
         this._value = value;
+        this.cursorBlinkStart = performance.now();
         this.onChangeListeners.forEach(listener => listener());
     }
 
@@ -87,6 +118,20 @@ export default class TextField {
 
     onChange(callback: (value: string) => void): void {
         this.onChangeListeners.push(() => callback(this._value));
+    }
+
+    onSubmit(callback: (value: string) => void): void {
+        this.onSubmitListeners.push(callback);
+    }
+
+    private get isCursorVisible(): boolean {
+        const elapsed = performance.now() - this.cursorBlinkStart;
+
+        return Math.floor(elapsed / CURSOR_BLINK_INTERVAL_MS) % 2 === 0;
+    }
+
+    private get isFull(): boolean {
+        return this.options.maxLength !== undefined && this._value.length >= this.options.maxLength;
     }
 
     private get offset(): Vector {

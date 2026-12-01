@@ -5,6 +5,7 @@ import type { AreaData } from '../Math/data/AreaData';
 import type { RangeData } from '../Math/data/RangeData';
 import type { VectorData } from '../Math/data/VectorData';
 import type NineSliceMargin from './NineSliceMargin';
+import type { TextFieldOptions } from './TextField';
 import TextAlign from '../Font/TextAlign';
 import IconButton from './IconButton';
 import Label from './Label';
@@ -149,8 +150,8 @@ export default class UI {
         return new IconButton(image, this.mouse, this.mouseState, position, callback);
     }
 
-    createTextField(position: VectorData, value: string): TextField {
-        return new TextField(this.font, this.textFieldImage, position, value, this.mouse, this.mouseState);
+    createTextField(position: VectorData, value: string, options?: TextFieldOptions): TextField {
+        return new TextField(this.font, this.textFieldImage, position, value, this.mouse, this.mouseState, options);
     }
 
     createToggle(imageEnabled: HTMLImageElement, imageDisabled: HTMLImageElement, position: VectorData, callback: () => void): Toggle {
