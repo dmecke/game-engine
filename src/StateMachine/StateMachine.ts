@@ -5,7 +5,9 @@ export default class StateMachine<T> {
     private _state: State<T>;
 
     constructor(
-        private readonly entity: T,
+        // Inferring T from `this` would make the machine StateMachine<this>, which isn't
+        // assignable to a StateMachine<Game> field; T comes from the states instead.
+        private readonly entity: NoInfer<T>,
         private readonly states = new Map<string, State<T>>(),
         startingStateName: string,
         data: unknown = null,
